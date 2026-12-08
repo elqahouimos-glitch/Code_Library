@@ -298,10 +298,20 @@ body {
     line-height: 1.6;
 }
 /* توحيد لون خلفية الصندوق مع ثيم ألوان VS Code */
-.code-box-wrapper,
+/* تقييد ارتفاع الصندوق الأسود وتفعيل شريط التمرير إجبارياً */
+.code-box-wrapper pre,
 .code-box-wrapper pre[class*="language-"] {
+    /* تثبيت أقصى ارتفاع للصندوق ومنعه من إطالة الصفحة */
+    max-height: 250px !important;
+    /* تفعيل التمرير العمودي داخل الصندوق فقط */
+    overflow-y: auto !important;
+    /* تفعيل التمرير الأفقي للأسطر الطويلة */
+    overflow-x: auto !important;
+    /* توحيد لون خلفية الصندوق مع ألوان VS Code */
     background-color: #1e1e1e !important;
+    /* إزالة أي هوامش خارجية تضيفها مكتبة التلوين */
     margin: 0 !important;
-    border-radius: 0 !important;
+    /* هوامش داخلية مريحة حول الكود */
+    padding: 16px !important;
 }
 
