@@ -1,0 +1,253 @@
+/* =========================================================
+   1. التنسيقات الأساسية للصفحة والبطاقات
+   ========================================================= */
+* {
+    /* احتساب الحواف والهوامش ضمن العرض الكلي للعنصر */
+    box-sizing: border-box;
+    /* إزالة الهوامش الخارجية الافتراضية */
+    margin: 0;
+    /* إزالة الهوامش الداخلية الافتراضية */
+    padding: 0;
+}
+
+body {
+    /* تعيين الخط العربي الأساسي للصفحة */
+    font-family: 'Cairo', sans-serif;
+    /* لون خلفية الصفحة الفاتح */
+    background-color: #f8fafc;
+    /* لون النصوص الأساسي */
+    color: #1e293b;
+    /* هوامش داخلية حول محتوى الصفحة */
+    padding: 40px 20px;
+    /* تباعد مريح بين السطور */
+    line-height: 1.6;
+}
+
+/* تنسيق ترويسة الصفحة الرئيسية */
+.header {
+    /* توسيط النصوص في المنتصف */
+    text-align: center;
+    /* تحديد أقصى عرض للترويسة */
+    max-width: 800px;
+    /* توسيط الترويسة وإضافة هامش سفلي */
+    margin: 0 auto 40px;
+}
+
+.header h1 {
+    /* حجم خط العنوان الرئيسي */
+    font-size: 2rem;
+    /* لون العنوان الداكن */
+    color: #0f172a;
+    /* مسافة أسفل العنوان */
+    margin-bottom: 10px;
+}
+
+.header p {
+    /* لون الوصف الرمادي */
+    color: #64748b;
+    /* حجم خط الوصف */
+    font-size: 1.05rem;
+}
+
+/* شبكة عرض البطاقات بشكل متجاوب */
+.library-grid {
+    /* تفعيل نظام الشبكة (CSS Grid) */
+    display: grid;
+    /* توزيع البطاقات تلقائياً بعرض أدنى 340 بكسل */
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    /* المسافة الفاصلة بين البطاقات */
+    gap: 24px;
+    /* أقصى عرض للشبكة */
+    max-width: 1200px;
+    /* توسيط الشبكة في منتصف الشاشة */
+    margin: 0 auto;
+    /* منع تمدد ارتفاع البطاقات المجاورة عند فتح قائمة واحدة */
+    align-items: start;
+}
+
+/* تصميم البطاقة الواحدة */
+.code-card {
+    /* لون خلفية البطاقة الأبيض */
+    background: #ffffff;
+    /* إطار خفيف حول البطاقة */
+    border: 1px solid #e2e8f0;
+    /* تدوير زوايا البطاقة */
+    border-radius: 12px;
+    /* هوامش داخلية للبطاقة */
+    padding: 20px;
+    /* ظل خفيف لإبراز البطاقة */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    /* حركة ناعمة عند التفاعل */
+    transition: all 0.3s ease;
+}
+
+.code-card:hover {
+    /* تغيير لون الإطار عند تمرير الفأرة */
+    border-color: #cbd5e1;
+    /* زيادة وضوح الظل عند تمرير الفأرة */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* الجزء العلوي القابل للنقر لفتح وإغلاق القائمة المنسدلة */
+.card-header {
+    /* تغيير شكل المؤشر ليدل على قابلية النقر */
+    cursor: pointer;
+    /* ترتيب العناصر عمودياً */
+    display: flex;
+    flex-direction: column;
+    /* المسافة بين عناصر الرأس */
+    gap: 10px;
+    /* منع تحديد النص بالخطأ عند النقر المتكرر */
+    user-select: none;
+}
+
+/* شريط الشارة العلوية وسهم القائمة المنسدلة */
+.card-top-bar {
+    display: flex;
+    /* توزيع العناصر على طرفي الشريط */
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* شارة اسم الملف مثل Card.html */
+.file-badge {
+    background-color: #eff6ff;
+    color: #2563eb;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 6px;
+    /* عرض اسم الملف من اليسار لليمين */
+    direction: ltr;
+}
+
+/* نص وسهم القائمة المنسدلة */
+.dropdown-arrow {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+/* تغيير لون نص السهم عند فتح البطاقة */
+.code-card.active .dropdown-arrow {
+    color: #2563eb;
+}
+
+/* عنوان البطاقة */
+.card-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* وصف البطاقة */
+.card-desc {
+    font-size: 0.92rem;
+    color: #64748b;
+}
+
+/* =========================================================
+   2. تنسيقات القائمة المنسدلة وصندوق الكود الأسود
+   ========================================================= */
+
+/* حاوية القائمة المنسدلة المخفية افتراضياً */
+.code-dropdown {
+    display: none;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px dashed #e2e8f0;
+    animation: fadeIn 0.3s ease;
+}
+
+/* إظهار القائمة المنسدلة عند إضافة كلاس active للبطاقة */
+.code-card.active .code-dropdown {
+    display: block;
+}
+
+/* حركة ظهور ناعمة للقائمة المنسدلة */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* شريط الأزرار (نسخ الكود + معاينة الصفحة) */
+.code-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+/* التصميم المشترك للأزرار */
+.action-btn {
+    flex: 1;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+/* زر نسخ الكود */
+.copy-btn {
+    background-color: #1e293b;
+    color: #ffffff;
+}
+
+.copy-btn:hover {
+    background-color: #334155;
+}
+
+/* لون زر النسخ بعد نجاح العملية */
+.copy-btn.copied {
+    background-color: #16a34a;
+}
+
+/* زر معاينة الصفحة */
+.preview-btn {
+    background-color: #eff6ff;
+    color: #2563eb;
+    border: 1px solid #bfdbfe;
+}
+
+.preview-btn:hover {
+    background-color: #dbeafe;
+}
+
+/* صندوق الكود الأسود المطابق للصورة المرفقة */
+.code-box-wrapper {
+    background-color: #000000;
+    border-radius: 8px;
+    overflow: hidden;
+    direction: ltr;
+    text-align: left;
+}
+
+/* الشارة البرتقالية لاسم اللغة أعلى الصندوق الأسود */
+.lang-badge {
+    display: inline-block;
+    background-color: #c25934;
+    color: #ffffff;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-bottom-right-radius: 6px;
+}
+
+/* منطقة عرض النص البرمجي داخل الصندوق الأسود */
+.code-box-wrapper pre {
+    margin: 0;
+    padding: 16px;
+    overflow-x: auto;
+    color: #f8fafc;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
