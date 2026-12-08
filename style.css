@@ -53,8 +53,8 @@ body {
 .library-grid {
     /* تفعيل نظام الشبكة (CSS Grid) */
     display: grid;
-    /* توزيع البطاقات تلقائياً بعرض أدنى 340 بكسل */
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    /* استبدل 340px بـ 280px ليناسب جميع شاشات الهواتف الصغيرة دون قص الجانب */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     /* المسافة الفاصلة بين البطاقات */
     gap: 24px;
     /* أقصى عرض للشبكة */
