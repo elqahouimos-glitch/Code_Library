@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الوسائط المتعددة Media</title>
+    <style>
+      /* تصفير الهوامش الافتراضية وضبط أبعاد العناصر */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* تنسيق جسم الصفحة العام */
+      body {
+        font-family: system-ui, sans-serif;
+        background-color: #f8fafc;
+        color: #0f172a;
+        padding: 30px 20px;
+      }
+
+      /* الحاوية الرئيسية لتوسيط العناصر */
+      .container {
+        max-width: 750px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+      }
+
+      /* تنسيق صندوق عرض كل وسيلة إعلامية */
+      .media-box {
+        background-color: #ffffff;
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+      }
+
+      /* تنسيق عنوان القسم */
+      .media-box h3 {
+        margin-bottom: 12px;
+        color: #1e293b;
+      }
+
+      /* جعل الصور والفيديو متجاوبة مع جميع الشاشات */
+      img,
+      video,
+      iframe {
+        width: 100%;
+        border-radius: 8px;
+        display: block;
+      }
+
+      /* جعل مشغل الصوت يملأ عرض الصندوق */
+      audio {
+        width: 100%;
+      }
+
+      /* تنسيق الوصف التوضيحي أسفل الصورة */
+      figcaption {
+        margin-top: 8px;
+        font-size: 14px;
+        color: #64748b;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- الحاوية الرئيسية -->
+    <div class="container">
+      <!-- 1. قسم الصورة المتجاوبة مع وصفها -->
+      <div class="media-box">
+        <h3>1. صورة متجاوبة مع وصف (Figure)</h3>
+        <figure>
+          <!-- وسم الصورة مع نص بديل يظهر في حال تعذر التحميل -->
+          <img src="https://placeholder.com" alt="صورة توضيحية" />
+          <!-- وصف توضيحي للصورة -->
+          <figcaption>
+            شكل توضيحي لكيفية ضبط عرض الصورة تلقائياً مع الشاشة
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- 2. قسم مشغل الفيديو المدمج -->
+      <div class="media-box">
+        <h3>2. مشغل فيديو HTML5</h3>
+        <!-- إضافة خاصية controls لإظهار أزرار التشغيل والصوت -->
+        <video controls poster="https://placeholder.com">
+          <!-- مسار ملف الفيديو بصيغة MP4 -->
+          <source src="sample-video.mp4" type="video/mp4" />
+          متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+      </div>
+
+      <!-- 3. قسم مشغل الصوت المدمج -->
+      <div class="media-box">
+        <h3>3. مشغل صوتيات HTML5</h3>
+        <!-- إضافة خاصية controls لإظهار شريط الصوت -->
+        <audio controls>
+          <!-- مسار الملف الصوتي بصيغة MP3 -->
+          <source src="sample-audio.mp3" type="audio/mpeg" />
+          متصفحك لا يدعم تشغيل الصوت.
+        </audio>
+      </div>
+
+      <!-- 4. قسم الإطار المضمن (للخرائط أو فيديوهات يوتيوب) -->
+      <div class="media-box">
+        <h3>4. إطار مضمن خارجي (Iframe)</h3>
+        <!-- إطار لعرض صفحة خارجية أو خريطة داخل موقعك -->
+        <iframe
+          height="250"
+          src="https://openstreetmap.org"
+          style="border: 0"
+          loading="lazy"
+        >
+        </iframe>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>أنواع إطارات الأزرار Border Styles</title>
+    <style>
+      /* تصفير الهوامش الافتراضية وضبط أبعاد العناصر */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* تنسيق جسم الصفحة وتوسيط شبكة الأزرار */
+      body {
+        font-family: sans-serif;
+        background-color: #f8fafc;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      /* الحاوية الرئيسية لترتيب الأزرار في شبكة متجاوبة */
+      .grid-buttons {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 20px;
+        width: 100%;
+        max-width: 750px;
+      }
+
+      /* التنسيق الأساسي المشترك لجميع الأزرار */
+      .btn {
+        padding: 15px 20px;
+        font-size: 16px;
+        font-weight: bold;
+        background-color: #ffffff;
+        color: #1e293b;
+        border-width: 4px;
+        border-color: #2563eb;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      /* 1. إطار متصل عادي */
+      .b-solid {
+        border-style: solid;
+      }
+
+      /* 2. إطار متقطع (شرطات) */
+      .b-dashed {
+        border-style: dashed;
+      }
+
+      /* 3. إطار منقط (نقاط دائرية) */
+      .b-dotted {
+        border-style: dotted;
+      }
+
+      /* 4. إطار مزدوج (خطان متوازيان) */
+      .b-double {
+        border-style: double;
+      }
+
+      /* 5. إطار محفور للداخل ثلاثي الأبعاد */
+      .b-groove {
+        border-style: groove;
+      }
+
+      /* 6. إطار بارز للخارج ثلاثي الأبعاد */
+      .b-ridge {
+        border-style: ridge;
+      }
+
+      /* 7. إطار غائر للداخل (يشبه الزر المضغوط) */
+      .b-inset {
+        border-style: inset;
+      }
+
+      /* 8. إطار ناتئ للخارج (يشبه الزر البارز) */
+      .b-outset {
+        border-style: outset;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- الحاوية الرئيسية للأزرار -->
+    <div class="grid-buttons">
+      <!-- زر بإطار متصل -->
+      <button class="btn b-solid">متصل (Solid)</button>
+
+      <!-- زر بإطار متقطع -->
+      <button class="btn b-dashed">متقطع (Dashed)</button>
+
+      <!-- زر بإطار منقط -->
+      <button class="btn b-dotted">منقط (Dotted)</button>
+
+      <!-- زر بإطار مزدوج -->
+      <button class="btn b-double">مزدوج (Double)</button>
+
+      <!-- زر بإطار محفور -->
+      <button class="btn b-groove">محفور (Groove)</button>
+
+      <!-- زر بإطار بارز -->
+      <button class="btn b-ridge">بارز (Ridge)</button>
+
+      <!-- زر بإطار غائر -->
+      <button class="btn b-inset">غائر (Inset)</button>
+
+      <!-- زر بإطار ناتئ -->
+      <button class="btn b-outset">ناتئ (Outset)</button>
+    </div>
+  </body>
+</html>

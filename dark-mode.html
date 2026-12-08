@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الوضع الليلي Dark Mode</title>
+    <style>
+      /* متغيرات الألوان للوضع النهاري الافتراضي */
+      :root {
+        --bg-color: #f8fafc;
+        --card-bg: #ffffff;
+        --text-color: #0f172a;
+        --border-color: #e2e8f0;
+      }
+
+      /* متغيرات الألوان عند تفعيل كلاس الوضع الليلي */
+      body.dark-mode {
+        --bg-color: #0f172a;
+        --card-bg: #1e293b;
+        --text-color: #f8fafc;
+        --border-color: #334155;
+      }
+
+      /* تنسيق جسم الصفحة باستخدام المتغيرات */
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition:
+          background-color 0.3s,
+          color 0.3s;
+      }
+
+      /* صندوق العرض التجريبي */
+      .box {
+        background-color: var(--card-bg);
+        border: 10px solid var(--border-color);
+        padding: 30px;
+        border-radius: 50px;
+        text-align: center;
+        max-width: 400px;
+        width: 90%;
+      }
+
+      /* زر تبديل الوضع */
+      .theme-btn {
+        margin-top: 20px;
+        padding: 12px 24px;
+        font-size: 16px;
+        font-weight: bold;
+        background-color: #2563eb;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- صندوق المحتوى التجريبي -->
+    <div class="box">
+      <h2>تجربة الوضع الليلي والنهاري</h2>
+      <p>يتم حفظ اختيارك تلقائياً في ذاكرة المتصفح عند تحديث الصفحة.</p>
+      <!-- زر التبديل بين الوضعين -->
+      <button class="theme-btn" id="themeBtn">تفعيل الوضع الليلي 🌙</button>
+    </div>
+
+    <script>
+      // الإمساك بزر التبديل
+      const themeBtn = document.getElementById("themeBtn");
+      // الإمساك بجسم الصفحة
+      const body = document.body;
+
+      // فحص الذاكرة عند فتح الصفحة لمعرفة الوضع المحفوظ مسبقاً
+      if (localStorage.getItem("theme") === "dark") {
+        // تفعيل الوضع الليلي تلقائياً
+        body.classList.add("dark-mode");
+        // تحديث نص الزر ليطابق الوضع الحالي
+        themeBtn.textContent = "تفعيل الوضع النهاري ☀️";
+      }
+
+      // مراقبة حدث النقر على زر التبديل
+      themeBtn.addEventListener("click", () => {
+        // إضافة أو إزالة كلاس الوضع الليلي من الصفحة
+        body.classList.toggle("dark-mode");
+
+        // التحقق من الحالة الجديدة وحفظها في ذاكرة المتصفح
+        if (body.classList.contains("dark-mode")) {
+          localStorage.setItem("theme", "dark");
+          themeBtn.textContent = "تفعيل الوضع النهاري ☀️";
+        } else {
+          localStorage.setItem("theme", "light");
+          themeBtn.textContent = "تفعيل الوضع الليلي 🌙";
+        }
+      });
+    </script>
+  </body>
+</html>

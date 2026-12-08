@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مكتبة أكواد العروي | Code Library</title>
+    <style>
+      /* تصفير الهوامش الافتراضية وضبط أبعاد العناصر */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* تنسيق جسم الصفحة العام */
+      body {
+        font-family: system-ui, sans-serif;
+        background-color: #f8fafc;
+        color: #0f172a;
+        padding: 40px 20px;
+      }
+
+      /* الحاوية الرئيسية لتوسيط المحتوى */
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      /* تنسيق رأس صفحة الفهرس */
+      header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      /* تنسيق العنوان الرئيسي */
+      header h1 {
+        font-size: 28px;
+        color: #1e293b;
+        margin-bottom: 10px;
+      }
+
+      /* تنسيق الوصف التوضيحي أسفل العنوان */
+      header p {
+        color: #64748b;
+        font-size: 16px;
+      }
+
+      /* شبكة توزيع بطاقات المكونات بشكل متجاوب */
+      .library-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+      }
+
+      /* تنسيق بطاقة الرابط الواحد */
+      .item-card {
+        display: block;
+        background-color: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 22px;
+        text-decoration: none;
+        color: inherit;
+        transition:
+          transform 0.2s,
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+
+      /* تأثير حركي خفيف عند مرور الفأرة فوق البطاقة */
+      .item-card:hover {
+        transform: translateY(-4px);
+        border-color: #2563eb;
+        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.1);
+      }
+
+      /* شارة اسم الملف البرمجي أعلى البطاقة */
+      .file-badge {
+        display: inline-block;
+        background-color: #eff6ff;
+        color: #2563eb;
+        font-size: 13px;
+        font-weight: bold;
+        padding: 4px 10px;
+        border-radius: 6px;
+        margin-bottom: 12px;
+        direction: ltr;
+      }
+
+      /* عنوان المكون داخل البطاقة */
+      .item-card h3 {
+        font-size: 18px;
+        margin-bottom: 8px;
+        color: #0f172a;
+      }
+
+      /* وصف مختصر لوظيفة المكون */
+      .item-card p {
+        font-size: 14px;
+        color: #475569;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- الحاوية الرئيسية للفهرس -->
+    <div class="container">
+      <!-- ترويسة الصفحة -->
+      <header>
+        <h1>(Code Library ELAROUI)</h1>
+        <p>مرجع سريع ومنظم لأهم مكونات وعناصر الويب الجاهزة للاستخدام</p>
+      </header>
+
+      <!-- شبكة بطاقات الملفات المطابقة لمجلدك -->
+      <div class="library-grid">
+        <!-- 1. رابط ملف الأسئلة الشائعة -->
+        <a href="accordion.html" class="item-card">
+          <span class="file-badge">accordion.html</span>
+          <h3>قائمة أسئلة شائعة</h3>
+          <p>عناصر قابلة للفتح والإغلاق عند النقر مع تغيير الأيقونة.</p>
+        </a>
+
+        <!-- 2. رابط ملف أشكال الإطارات -->
+        <a href="border.html" class="item-card">
+          <span class="file-badge">border.html</span>
+          <h3>أشكال إطارات الأزرار</h3>
+          <p>مرجع بصري لجميع أنواع الحدود في CSS (متصل، منقط، متقطع...).</p>
+        </a>
+
+        <!-- 3. رابط ملف بطاقة العرض -->
+        <a href="Card.html" class="item-card">
+          <span class="file-badge">Card.html</span>
+          <h3>بطاقة عرض خفيفة</h3>
+          <p>تصميم بطاقة متناسقة تضم صورة وعنواناً ووصفاً وزر تفاعل.</p>
+        </a>
+
+        <!-- 4. رابط ملف الوضع الليلي -->
+        <a href="dark-mode.html" class="item-card">
+          <span class="file-badge">dark-mode.html</span>
+          <h3>الوضع الليلي (Dark Mode)</h3>
+          <p>زر للتبديل بين الوضع النهاري والليلي مع حفظ الاختيار تلقائياً.</p>
+        </a>
+
+        <!-- 5. رابط ملف تذييل الصفحة -->
+        <a href="footer.html" class="item-card">
+          <span class="file-badge">footer.html</span>
+          <h3>تذييل صفحة متجاوب</h3>
+          <p>قسم سفلي منظم بأعمدة للروابط السريعة وحقوق الملكية.</p>
+        </a>
+
+        <!-- 6. رابط ملف حقول الإدخال -->
+        <a href="input1.html" class="item-card">
+          <span class="file-badge">input1.html</span>
+          <h3>جميع حقول الإدخال (Inputs)</h3>
+          <p>مرجع شامل لكافة أنواع حقول الإدخال والقوائم في HTML.</p>
+        </a>
+
+        <!-- 7. رابط ملف النافذة المنبثقة -->
+        <a href="modal.html" class="item-card">
+          <span class="file-badge">modal.html</span>
+          <h3>نافذة منبثقة (Modal)</h3>
+          <p>صندوق منبثق في منتصف الشاشة مع خلفية داكنة وإغلاق مرن.</p>
+        </a>
+
+        <!-- 8. رابط ملف شريط التنقل -->
+        <a href="navbar.html" class="item-card">
+          <span class="file-badge">navbar.html</span>
+          <h3>شريط تنقل متجاوب</h3>
+          <p>قائمة تنقل علوية تتحول تلقائياً إلى قائمة منسدلة في الهواتف.</p>
+        </a>
+
+        <!-- 9. رابط ملف أدوات التمرير -->
+        <a href="scroll-tools.html" class="item-card">
+          <span class="file-badge">scroll-tools.html</span>
+          <h3>شريط التقدم وزر الصعود</h3>
+          <p>مؤشر قراءة علوي وزر عائم للعودة السريعة لأعلى الصفحة.</p>
+        </a>
+
+        <!-- 10. رابط ملف شريط التمرير -->
+        <a href="slider.html" class="item-card">
+          <span class="file-badge">slider.html</span>
+          <h3>شريط تمرير المحتوى</h3>
+          <p>عرض شرائح متتابعة مع أزرار للانتقال بين السابق والتالي.</p>
+        </a>
+
+        <!-- 11. رابط ملف نظام التبويبات -->
+        <a href="tabs.html" class="item-card">
+          <span class="file-badge">tabs.html</span>
+          <h3>نظام التبويبات (Tabs)</h3>
+          <p>التنقل السريع بين عدة أقسام ومحتويات دون تحديث الصفحة.</p>
+        </a>
+
+        <!-- 12. رابط ملف تجربة الترجمة -->
+        <a href="test_translet.html" class="item-card">
+          <span class="file-badge">test_translet.html</span>
+          <h3>نظام تعدد اللغات (i18n)</h3>
+          <p>تجربة عملية للتبديل بين العربية والإنجليزية وقلب اتجاه الصفحة.</p>
+        </a>
+
+        <!-- 13. رابط ملف الإشعارات المؤقتة -->
+        <a href="toast.html" class="item-card">
+          <span class="file-badge">toast.html</span>
+          <h3>إشعار منبثق مؤقت</h3>
+          <p>رسالة تنبيه أنيقة تظهر في زاوية الشاشة وتختفي بعد 3 ثوانٍ.</p>
+      <!-- 14. رابط ملف تنسيقات النصوص والقوائم -->
+      <a href="typography-lists.html" class="item-card">
+        <span class="file-badge">typography-lists.html</span>
+        <h3>النصوص والقوائم</h3>
+        <p>مرجع العناوين والفقرات والاقتباسات والقوائم المرتبة وغير المرتبة.</p>
+      </a>
+
+      <!-- 15. رابط ملف الوسائط المتعددة -->
+      <a href="media.html" class="item-card">
+        <span class="file-badge">media.html</span>
+        <h3>الوسائط المتعددة (Media)</h3>
+        <p>طريقة تضمين الصور المتجاوبة والفيديو والصوت والإطارات المضمنة.</p>
+      </a>
+
+      <!-- 16. رابط ملف تخطيط الشبكة والمرونة -->
+      <a href="flexbox-grid.html" class="item-card">
+        <span class="file-badge">flexbox-grid.html</span>
+        <h3>الشبكة والمرونة (Flex & Grid)</h3>
+        <p>تطبيق عملي للفرق بين التوزيع الأفقي المرن والشبكة المتجاوبة.</p>
+      </a>
+
+      <!-- 17. رابط ملف الحركات والتأثيرات -->
+      <a href="animations-effects.html" class="item-card">
+        <span class="file-badge">animations-effects.html</span>
+        <h3>الحركات والظلال والتدرجات</h3>
+        <p>أمثلة جاهزة للتأثيرات الحركية والظلال والتدرجات اللونية.</p>
+      </a>
+        
+      </div>
+    </div>
+  </body>
+</html>

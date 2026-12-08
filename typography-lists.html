@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تنسيقات النصوص والقوائم</title>
+    <style>
+      /* تصفير الهوامش الافتراضية وضبط أبعاد العناصر */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* تنسيق جسم الصفحة العام */
+      body {
+        font-family: system-ui, sans-serif;
+        background-color: #f8fafc;
+        color: #1e293b;
+        padding: 30px 20px;
+        line-height: 1.7;
+      }
+
+      /* الحاوية الرئيسية لتوسيط المحتوى */
+      .container {
+        max-width: 750px;
+        margin: 0 auto;
+        background-color: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      /* تنسيق صندوق الاقتباس */
+      blockquote {
+        background-color: #eff6ff;
+        border-right: 4px solid #2563eb;
+        padding: 15px 20px;
+        border-radius: 6px;
+        color: #1e40af;
+        font-style: italic;
+      }
+
+      /* تنسيق وسوم الأكواد المضمنة داخل النصوص */
+      code {
+        background-color: #f1f5f9;
+        color: #e11d48;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: monospace;
+      }
+
+      /* تنسيق القوائم وإضافة مسافة جانبية للنقاط والأرقام */
+      ul,
+      ol {
+        padding-right: 25px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- الحاوية الرئيسية -->
+    <div class="container">
+      <!-- العنوان الرئيسي الأكبر في الصفحة (يُستخدم مرة واحدة) -->
+      <h1>عنوان رئيسي مستوى أول (H1)</h1>
+
+      <!-- عنوان فرعي للقسم -->
+      <h2>عنوان فرعي مستوى ثاني (H2)</h2>
+
+      <!-- عنوان أصغر للبطاقات -->
+      <h3>عنوان مستوى ثالث (H3)</h3>
+
+      <!-- فقرة نصية تضم تنسيقات مختلفة للكلمات -->
+      <p>
+        هذا نص عادي يحتوي على <strong>كلمة عريضة ومهمة</strong>، و
+        <mark>نص مظلل بلون مميز</mark>، و <del>نص مشطوب</del>، بالإضافة إلى كود
+        برمجي مثل <code>display: flex;</code>.
+      </p>
+
+      <!-- صندوق اقتباس بارز -->
+      <blockquote>
+        "أفضل طريقة لتعلم البرمجة هي كتابة الأكواد وتجربتها بيدك كل يوم."
+      </blockquote>
+
+      <!-- قائمة غير مرتبة (تظهر بنقاط) -->
+      <div>
+        <h3>قائمة غير مرتبة (UL):</h3>
+        <ul>
+          <li>العنصر الأول في القائمة</li>
+          <li>العنصر الثاني في القائمة</li>
+          <li>العنصر الثالث في القائمة</li>
+        </ul>
+      </div>
+
+      <!-- قائمة مرتبة (تظهر بأرقام متسلسلة) -->
+      <div>
+        <h3>قائمة مرتبة بالأرقام (OL):</h3>
+        <ol>
+          <li>الخطوة الأولى: كتابة الهيكل</li>
+          <li>الخطوة الثانية: إضافة التنسيق</li>
+          <li>الخطوة الثالثة: برمجة التفاعل</li>
+        </ol>
+      </div>
+    </div>
+  </body>
+</html>

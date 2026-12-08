@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>شريط تمرير المحتوى Slider</title>
+    <style>
+      /* تصفير الهوامش الافتراضية وضبط أبعاد العناصر */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* تنسيق جسم الصفحة وتوسيط الشريط */
+      body {
+        font-family: sans-serif;
+        background-color: #f8fafc;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      /* الحاوية الرئيسية لشريط التمرير */
+      .slider {
+        position: relative;
+        width: 100%;
+        max-width: 500px;
+        background-color: #ffffff;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        padding: 40px 25px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      }
+
+      /* تنسيق الشريحة الواحدة (مخفية افتراضياً) */
+      .slide {
+        display: none;
+      }
+
+      /* إظهار الشريحة النشطة فقط */
+      .slide.active {
+        display: block;
+      }
+
+      /* عنوان الشريحة */
+      .slide h3 {
+        color: #0f172a;
+        margin-bottom: 10px;
+      }
+
+      /* نص الشريحة */
+      .slide p {
+        color: #475569;
+        line-height: 1.6;
+      }
+
+      /* حاوية أزرار التنقل السفلية */
+      .controls {
+        margin-top: 25px;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      /* تنسيق أزرار السابق والتالي */
+      .nav-btn {
+        padding: 8px 18px;
+        background-color: #2563eb;
+        color: #ffffff;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- الحاوية الرئيسية للشرائح -->
+    <div class="slider">
+      <!-- الشريحة الأولى (نشطة عند الفتح) -->
+      <div class="slide active">
+        <h3>الشريحة الأولى: تصميم متجاوب</h3>
+        <p>نبني مواقع تعمل بكفاءة عالية على الهواتف الذكية والحواسيب.</p>
+      </div>
+
+      <!-- الشريحة الثانية -->
+      <div class="slide">
+        <h3>الشريحة الثانية: كود نظيف</h3>
+        <p>نعتمد أحدث معايير الويب القياسية لسرعة تحميل فائقة.</p>
+      </div>
+
+      <!-- الشريحة الثالثة -->
+      <div class="slide">
+        <h3>الشريحة الثالثة: دعم اللغات</h3>
+        <p>إمكانية التبديل السلس بين اللغة العربية والإنجليزية.</p>
+      </div>
+
+      <!-- أزرار التحكم بالتنقل -->
+      <div class="controls">
+        <button class="nav-btn" id="prevBtn">السابق</button>
+        <button class="nav-btn" id="nextBtn">التالي</button>
+      </div>
+    </div>
+
+    <script>
+      // الإمساك بجميع الشرائح في الصفحة
+      const slides = document.querySelectorAll(".slide");
+      // الإمساك بزر السابق
+      const prevBtn = document.getElementById("prevBtn");
+      // الإمساك بزر التالي
+      const nextBtn = document.getElementById("nextBtn");
+      // متغير لتتبع رقم الشريحة المعروضة حالياً
+      let currentIndex = 0;
+
+      // دالة لتحديث الشريحة المعروضة حسب الرقم
+      function showSlide(index) {
+        // إخفاء جميع الشرائح أولاً
+        slides.forEach((slide) => slide.classList.remove("active"));
+        // إظهار الشريحة المطلوبة فقط
+        slides[index].classList.add("active");
+      }
+
+      // عند النقر على زر التالي
+      nextBtn.addEventListener("click", () => {
+        // الانتقال للشريحة التالية أو العودة للأولى عند النهاية
+        currentIndex = (currentIndex + 1) % slides.length;
+        showSlide(currentIndex);
+      });
+
+      // عند النقر على زر السابق
+      prevBtn.addEventListener("click", () => {
+        // الرجوع للشريحة السابقة أو الانتقال للأخيرة عند البداية
+        currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+        showSlide(currentIndex);
+      });
+    </script>
+  </body>
+</html>

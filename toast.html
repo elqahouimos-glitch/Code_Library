@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>إشعار منبثق مؤقت Toast</title>
+    <style>
+      /* تصفير الهوامش الافتراضية وضبط أبعاد العناصر */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* تنسيق جسم الصفحة وتوسيط الزر التجريبي */
+      body {
+        font-family: sans-serif;
+        background-color: #f8fafc;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* تنسيق زر إظهار الإشعار */
+      .trigger-btn {
+        padding: 12px 24px;
+        background-color: #2563eb;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      /* تنسيق صندوق الإشعار المخفي افتراضياً */
+      .toast {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        background-color: #10b981;
+        color: #ffffff;
+        padding: 14px 22px;
+        border-radius: 8px;
+        font-weight: bold;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        opacity: 0;
+        transform: translateY(20px);
+        pointer-events: none;
+        transition: all 0.3s ease;
+      }
+
+      /* إظهار الإشعار وتحريكه للأعلى عند إضافة كلاس show */
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- زر لتجربة إظهار الإشعار -->
+    <button class="trigger-btn" id="showToastBtn">حفظ التعديلات</button>
+
+    <!-- صندوق رسالة الإشعار المؤقت -->
+    <div class="toast" id="toastBox">✓ تم حفظ البيانات بنجاح!</div>
+
+    <script>
+      // الإمساك بزر التشغيل
+      const showToastBtn = document.getElementById("showToastBtn");
+      // الإمساك بصندوق الإشعار
+      const toastBox = document.getElementById("toastBox");
+
+      // مراقبة حدث النقر على الزر
+      showToastBtn.addEventListener("click", () => {
+        // إظهار الإشعار بإضافة كلاس show
+        toastBox.classList.add("show");
+
+        // ضبط مؤقت لإخفاء الإشعار تلقائياً بعد 3 ثوانٍ (3000 مللي ثانية)
+        setTimeout(() => {
+          toastBox.classList.remove("show");
+        }, 3000);
+      });
+    </script>
+  </body>
+</html>

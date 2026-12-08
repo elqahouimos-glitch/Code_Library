@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تذييل صفحة متجاوب Footer</title>
+    <style>
+      /* تصفير الهوامش الافتراضية وضبط أبعاد العناصر */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* تنسيق جسم الصفحة */
+      body {
+        font-family: sans-serif;
+        background-color: #f8fafc;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* الحاوية الرئيسية لتذييل الصفحة السفلي */
+      .footer {
+        background-color: #0f172a;
+        color: #cbd5e1;
+        padding: 40px 20px 20px 20px;
+        margin-top: auto;
+      }
+
+      /* شبكة توزيع الأعمدة بشكل متجاوب */
+      .footer-grid {
+        max-width: 1000px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 30px;
+        padding-bottom: 30px;
+        border-bottom: 1px solid #1e293b;
+      }
+
+      /* عناوين الأعمدة داخل التذييل */
+      .footer-col h3 {
+        color: #ffffff;
+        margin-bottom: 15px;
+        font-size: 18px;
+      }
+
+      /* قائمة الروابط داخل العمود */
+      .footer-col ul {
+        list-style: none;
+      }
+
+      /* تباعد عناصر القائمة */
+      .footer-col li {
+        margin-bottom: 10px;
+      }
+
+      /* تنسيق الروابط */
+      .footer-col a {
+        color: #94a3b8;
+        text-decoration: none;
+      }
+
+      /* تغيير لون الرابط عند مرور الفأرة */
+      .footer-col a:hover {
+        color: #ffffff;
+      }
+
+      /* شريط حقوق الملكية في أسفل التذييل */
+      .footer-bottom {
+        text-align: center;
+        padding-top: 20px;
+        font-size: 14px;
+        color: #64748b;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- بداية تذييل الصفحة -->
+    <footer class="footer">
+      <!-- شبكة الأعمدة الثلاثة -->
+      <div class="footer-grid">
+        <!-- العمود الأول: نبذة عن الموقع -->
+        <div class="footer-col">
+          <h3>ELAROUI Academy</h3>
+          <p>منصة تعليمية متخصصة في تطوير الويب والتصميم بأسلوب عملي مبسط.</p>
+        </div>
+
+        <!-- العمود الثاني: روابط سريعة -->
+        <div class="footer-col">
+          <h3>روابط سريعة</h3>
+          <ul>
+            <li><a href="#">الرئيسية</a></li>
+            <li><a href="#">الدورات التدريبية</a></li>
+            <li><a href="#">من نحن</a></li>
+          </ul>
+        </div>
+
+        <!-- العمود الثالث: تواصل معنا -->
+        <div class="footer-col">
+          <h3>تواصل معنا</h3>
+          <ul>
+            <li><a href="#">البريد الإلكتروني</a></li>
+            <li><a href="#">واتساب</a></li>
+            <li><a href="#">جيت هب</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- سطر حقوق الملكية -->
+      <div class="footer-bottom">جميع الحقوق محفوظة © 2026 ELAROUI Academy</div>
+    </footer>
+  </body>
+</html>

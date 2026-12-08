@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>تجربة الترجمة البسيطة</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        margin: 0;
+        min-height: 100vh; /* أخذ كامل ارتفاع الشاشة */
+        display: flex; /* تفعيل نظام التوزيع المرن */
+        flex-direction: column; /* ترتيب العناصر عمودياً فوق بعضها */
+        justify-content: center; /* توسيط العناصر عمودياً في منتصف الشاشة */
+        align-items: center; /* توسيط العناصر أفقياً في منتصف الشاشة */
+        text-align: center; /* توسيط النصوص داخل العنوان والفقرة */
+      }
+      #langBtn {
+        /* استهداف زر تغيير اللغة عبر المعرف الخاص به */
+        margin-top: 20px; /* إضافة مسافة خارجية من الأعلى بمقدار 20 بكسل */
+        padding: 10px 20px; /* إضافة مساحة داخلية حول النص (10 أعلى وأسفل، و20 يمين ويسار) */
+        font-size: 16px; /* تحديد حجم خط النص داخل الزر */
+        cursor: pointer; /* تحويل شكل مؤشر الفأرة إلى يد عند الوقوف فوق الزر */
+        background-color: #00ff37; /* تلوين خلفية الزر باللون الأزرق */
+        color: white; /* جعل لون نص الزر أبيض */
+        border: 1px solid #b30000; /* رسم إطار خارجي للزر بسمك 1 بكسل ولون أزرق داكن */
+        border-radius: 20px; /* تدوير زوايا الزر بمقدار 5 بكسل */
+      } /* إغلاق قوس تنسيق الزر */
+    </style>
+  </head>
+  <body>
+    <!-- 1. الزر الذي يشغل دالة التبديل -->
+    <button id="langBtn">عربي</button>
+
+    <!-- 2. العنوان مربوط بمفتاح title -->
+    <!-- ربط العنوان بمفتاحdata-i18n الترجمة ليتغير نصه تلقائياً حسب اللغة -->
+    <h1 data-i18n="title">Welcome to My Site</h1>
+
+    <!-- 3. الفقرة مربوطة بمفتاح desc -->
+    <!-- ربط الفقرة بمفتاح data-i18n الترجمة لجلب النص المقابل من القاموس -->
+    <p data-i18n="desc">This is a simple example to understand translation.</p>
+
+    <script>
+      // 1. القاموس (يحتوي على الكلمات باللغتين)
+      const dictionary = {
+        en: {
+          title: "Welcome to My Site",
+          desc: "This is a simple example to understand translation.",
+          btnText: "عربي",
+        },
+        ar: {
+          title: "مرحباً بك في موقعي",
+          desc: "هذا مثال بسيط لفهم طريقة عمل الترجمة.",
+          btnText: "EN",
+        },
+      };
+
+      // 2. متغير يحفظ اللغة الحالية (الافتراضية إنجليزية)
+      let currentLang = "en";
+
+      // 3. الإمساك بالزر في الصفحة
+      const btn = document.getElementById("langBtn");
+
+      // 4. ماذا يحدث عند الضغط على الزر؟
+      btn.addEventListener("click", () => {
+        // أ) عكس اللغة: إذا كانت إنجليزية اجعلها عربية والعكس
+        currentLang = currentLang === "en" ? "ar" : "en";
+
+        // ب) قلب اتجاه الصفحة (من اليمين لليسار للعربية، ومن اليسار لليمين للإنجليزية)
+        document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+
+        // ج) تغيير نص الزر نفسه
+        btn.textContent = dictionary[currentLang].btnText;
+
+        // د) البحث عن كل عنصر يحمل سمة data-i18n وتغيير نصه من القاموس
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+          // قراءة اسم المفتاح المكتوب داخل السمة (مثل title أو desc)
+          const key = element.getAttribute("data-i18n");
+          // وضع النص المترجم المقابل لهذا المفتاح داخل العنصر
+          element.textContent = dictionary[currentLang][key];
+        });
+      });
+    </script>
+  </body>
+</html>

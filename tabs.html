@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>نظام التبويبات Tabs</title>
+    <style>
+      /* تصفير الهوامش الافتراضية وضبط أبعاد العناصر */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* تنسيق جسم الصفحة وتوسيط الحاوية */
+      body {
+        font-family: sans-serif;
+        background-color: #f8fafc;
+        padding: 40px 15px;
+        display: flex;
+        justify-content: center;
+      }
+
+      /* الحاوية الرئيسية للتبويبات */
+      .tabs-container {
+        width: 100%;
+        max-width: 600px;
+        background-color: #ffffff;
+        border-radius: 50px;
+        border: 40px solid #e2e8f0;
+        overflow: hidden;
+      }
+
+      /* شريط أزرار التبويبات العلوي */
+      .tabs-header {
+        display: flex;
+        background-color: #f1f5f9;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      /* تنسيق زر التبويب الواحد */
+      .tab-btn {
+        flex: 1;
+        padding: 15px;
+        background: none;
+        border: none;
+        font-size: 16px;
+        font-weight: bold;
+        color: #475569;
+        cursor: pointer;
+      }
+
+      /* تنسيق زر التبويب النشط حالياً */
+      .tab-btn.active {
+        background-color: #ffffff;
+        color: #2563eb;
+        border-bottom: 3px solid #2563eb;
+      }
+
+      /* تنسيق محتوى التبويب المخفي افتراضياً */
+      .tab-content {
+        display: none;
+        padding: 25px;
+        color: #334155;
+        line-height: 1.6;
+      }
+
+      /* إظهار محتوى التبويب النشط فقط */
+      .tab-content.active {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- الحاوية الرئيسية للتبويبات -->
+    <div class="tabs-container">
+      <!-- شريط الأزرار العلوي -->
+      <div class="tabs-header">
+        <!-- الزر الأول يحمل رقم التبويب tab1 -->
+        <button class="tab-btn active" data-tab="tab1">نظرة عامة</button>
+        <!-- الزر الثاني يحمل رقم التبويب tab2 -->
+        <button class="tab-btn" data-tab="tab2">المتطلبات</button>
+        <!-- الزر الثالث يحمل رقم التبويب tab3 -->
+        <button class="tab-btn" data-tab="tab3">الشهادة</button>
+      </div>
+
+      <!-- المحتوى الأول المرتبط بالزر الأول -->
+      <div class="tab-content active" id="tab1">
+        <h3>نظرة عامة على الدورة</h3>
+        <p>تتعلم في هذه الدورة أساسيات بناء مواقع الويب الحديثة خطوة بخطوة.</p>
+      </div>
+
+      <!-- المحتوى الثاني المرتبط بالزر الثاني -->
+      <div class="tab-content" id="tab2">
+        <h3>متطلبات البدء</h3>
+        <p>لا تحتاج إلى أي خبرة برمجية مسبقة، يكفي توفر جهاز حاسوب ومتصفح.</p>
+      </div>
+
+      <!-- المحتوى الثالث المرتبط بالزر الثالث -->
+      <div class="tab-content" id="tab3">
+        <h3>شهادة الإتمام</h3>
+        <p>
+          تحصل على شهادة رقمية معتمدة فور إكمال جميع الدروس والتطبيقات العملية.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      // الإمساك بجميع أزرار التبويبات
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      // الإمساك بجميع صناديق المحتوى
+      const tabContents = document.querySelectorAll(".tab-content");
+
+      // المرور على كل زر لإضافة حدث النقر
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          // إزالة حالة النشاط من جميع الأزرار
+          tabBtns.forEach((b) => b.classList.remove("active"));
+          // إخفاء جميع صناديق المحتوى
+          tabContents.forEach((c) => c.classList.remove("active"));
+
+          // تفعيل الزر الذي تم النقر عليه
+          btn.classList.add("active");
+          // قراءة اسم المحتوى المطلوب من سمة data-tab
+          const targetId = btn.getAttribute("data-tab");
+          // إظهار صندوق المحتوى المطابق للزر
+          document.getElementById(targetId).classList.add("active");
+        });
+      });
+    </script>
+  </body>
+</html>

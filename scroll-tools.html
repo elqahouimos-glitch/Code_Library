@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>شريط التقدم وزر الصعود للأعلى</title>
+    <style>
+      /* تفعيل التمرير الناعم عند الصعود لأعلى الصفحة */
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* تصفير الهوامش الافتراضية */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* جعل الصفحة طويلة لتجربة التمرير لأسفل */
+      body {
+        font-family: sans-serif;
+        height: 250vh;
+        padding: 40px 20px;
+        background-color: #f8fafc;
+      }
+
+      /* شريط التقدم الملون في أقصى أعلى الشاشة */
+      .progress-bar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 5px;
+        width: 0%;
+        background-color: #2563eb;
+        z-index: 1000;
+      }
+
+      /* زر الصعود للأعلى المخفي افتراضياً */
+      .top-btn {
+        position: fixed;
+        bottom: 25px;
+        left: 25px;
+        width: 45px;
+        height: 45px;
+        background-color: #2563eb;
+        color: #ffffff;
+        border: none;
+        border-radius: 50%;
+        font-size: 20px;
+        cursor: pointer;
+        display: none;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      /* إظهار الزر عند النزول لأسفل الصفحة */
+      .top-btn.show {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- شريط التقدم العلوي -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- نص توضيحي لتجربة التمرير -->
+    <h2>قم بالتمرير لأسفل الصفحة لمشاهدة شريط التقدم وزر الصعود</h2>
+
+    <!-- زر الصعود لأعلى الصفحة -->
+    <button class="top-btn" id="topBtn">↑</button>
+
+    <script>
+      // الإمساك بشريط التقدم
+      const progressBar = document.getElementById("progressBar");
+      // الإمساك بزر الصعود للأعلى
+      const topBtn = document.getElementById("topBtn");
+
+      // مراقبة حدث التمرير (Scroll) في النافذة
+      window.addEventListener("scroll", () => {
+        // حساب المسافة التي تم تمريرها من أعلى الصفحة
+        const scrollTop = window.scrollY;
+        // حساب إجمالي الارتفاع القابل للتمرير في الصفحة
+        const docHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+        // تحويل المسافة إلى نسبة مئوية بين 0 و 100
+        const scrollPercent = (scrollTop / docHeight) * 100;
+
+        // تحديث عرض شريط التقدم العلوي بالنسب المئوية
+        progressBar.style.width = scrollPercent + "%";
+
+        // إظهار زر الصعود إذا تجاوز النزول 200 بكسل، وإخفاؤه عند الأعلى
+        if (scrollTop > 200) {
+          topBtn.classList.add("show");
+        } else {
+          topBtn.classList.remove("show");
+        }
+      });
+
+      // عند النقر على زر الصعود، ارجع لأعلى نقطة في الصفحة
+      topBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0 });
+      });
+    </script>
+  </body>
+</html>
