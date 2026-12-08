@@ -4,16 +4,16 @@
   <head>
     <!-- ترميز الحروف لدعم اللغة العربية بشكل سليم -->
     <meta charset="UTF-8" />
-    <!-- ضبط التجاوب مع مختلف أحجام الشاشات -->
+    <!-- ضبط التجاوب مع مختلف أحجام الشاشات والهواتف -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- عنوان الصفحة في المتصفح -->
+    <!-- عنوان الصفحة في شريط المتصفح -->
     <title>Code Library ELAROUUI - مكتبة الأكواد</title>
     <!-- استدعاء خط عربي حديث وخط مخصص للأكواد البرمجية -->
     <link href="https://googleapis.com" rel="stylesheet" />
     <!-- استدعاء ثيم الألوان الداكن المطابق لـ VS Code من مكتبة Prism -->
     <link href="https://cloudflare.com" rel="stylesheet" />
-    <!-- ربط ملف التنسيقات الخارجي -->
-    <link rel="stylesheet" href="style.css" />
+    <!-- ربط ملف التنسيقات الخارجي مع رقم إصدار حديث -->
+    <link rel="stylesheet" href="style.css?v=4" />
   </head>
   <body>
     <!-- ترويسة الصفحة الرئيسية -->
@@ -27,12 +27,12 @@
       </p>
     </header>
 
-    <!-- حاوية الشبكة التي سيقوم ملف الجافاسكربت بملئها بالبطاقات تلقائياً -->
+    <!-- حاوية الشبكة التي سيعبئها ملف الجافاسكربت بالبطاقات تلقائياً -->
     <main class="library-grid" id="cardsContainer"></main>
 
     <!-- استدعاء مكتبة Prism لتلوين الأكواد البرمجية -->
     <script src="https://cloudflare.com"></script>
-    <!-- ربط ملف الجافاسكربت الذي يحتوي على بيانات البطاقات ووظائف النسخ والفتح -->
-    <script src="script.js"></script>
+    <!-- ربط ملف الجافاسكربت الذي يبني البطاقات ويشغل الأزرار -->
+    <script src="script.js?v=4"></script>
   </body>
 </html>

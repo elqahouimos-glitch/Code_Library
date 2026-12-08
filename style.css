@@ -79,6 +79,8 @@ body {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
     /* حركة ناعمة عند التفاعل */
     transition: all 0.3s ease;
+    /* منع تمدد عرض البطاقة بسبب الكود الطويل */
+    min-width: 0;
 }
 
 .code-card:hover {
@@ -149,7 +151,7 @@ body {
 }
 
 /* =========================================================
-   2. تنسيقات القائمة المنسدلة وصندوق الكود الأسود
+   2. تنسيقات القائمة المنسدلة وصندوق الكود الأسود (VS Code)
    ========================================================= */
 
 /* حاوية القائمة المنسدلة المخفية افتراضياً */
@@ -220,13 +222,14 @@ body {
     background-color: #dbeafe;
 }
 
-/* صندوق الكود الأسود المطابق للصورة المرفقة */
+/* صندوق الكود الأسود المطابق لثيم VS Code Dark+ */
 .code-box-wrapper {
-    background-color: #000000;
+    background-color: #1e1e1e !important;
     border-radius: 8px;
     overflow: hidden;
     direction: ltr;
     text-align: left;
+    border: 1px solid #333333;
 }
 
 /* الشارة البرتقالية لاسم اللغة أعلى الصندوق الأسود */
@@ -241,77 +244,51 @@ body {
     border-bottom-right-radius: 6px;
 }
 
-/* منطقة عرض النص البرمجي داخل الصندوق الأسود */
-.code-box-wrapper pre {
-    margin: 0;
-    padding: 16px;
-    overflow-x: auto;
-    color: #f8fafc;
-    font-family: 'Fira Code', monospace;
-    font-size: 0.85rem;
-    line-height: 1.6;
-}
-/* منطقة عرض النص البرمجي داخل الصندوق الأسود */
-.code-box-wrapper pre {
-    /* إزالة الهوامش الخارجية الافتراضية */
-    margin: 0;
-    /* هوامش داخلية مريحة حول الكود */
-    padding: 16px;
-    /* إخفاء شريط التمرير الأفقي */
-    overflow-x: hidden;
-    /* السماح بالتفاف الأسطر الطويلة تلقائياً لتنزل لسطر جديد */
-    white-space: pre-wrap;
-    /* كسر الكلمات أو الروابط الطويلة جداً لمنع خروجها عن الصندوق */
-    word-break: break-word;
-    /* لون النص الأبيض المائل للرمادي الفاتح */
-    color: #f8fafc;
-    /* خط الأكواد البرمجية */
-    font-family: 'Fira Code', monospace;
-    /* حجم خط مناسب للعرض داخل البطاقة */
-    font-size: 0.85rem;
-    /* تباعد مريح بين السطور */
-    line-height: 1.6;
-}
-/* منطقة عرض النص البرمجي داخل الصندوق الأسود */
-.code-box-wrapper pre {
-    /* إزالة الهوامش الخارجية الافتراضية */
-    margin: 0;
-    /* هوامش داخلية مريحة حول الكود */
-    padding: 16px;
-    /* تحديد أقصى ارتفاع للصندوق الأسود عند عرض الملفات الطويلة */
-    max-height: 350px;
-    /* تفعيل التمرير العمودي داخل الصندوق الأسود للأكواد الطويلة */
-    overflow-y: auto;
-    /* إخفاء التمرير الأفقي */
-    overflow-x: hidden;
-    /* السماح بالتفاف الأسطر الطويلة تلقائياً */
-    white-space: pre-wrap;
-    /* كسر الكلمات الطويلة لمنع خروجها عن الإطار */
-    word-break: break-word;
-    /* لون النص الأبيض المائل للرمادي الفاتح */
-    color: #f8fafc;
-    /* خط الأكواد البرمجية */
-    font-family: 'Fira Code', monospace;
-    /* حجم خط مناسب للعرض */
-    font-size: 0.85rem;
-    /* تباعد مريح بين السطور */
-    line-height: 1.6;
-}
-/* توحيد لون خلفية الصندوق مع ثيم ألوان VS Code */
-/* تقييد ارتفاع الصندوق الأسود وتفعيل شريط التمرير إجبارياً */
+/* منطقة عرض النص البرمجي مع تثبيت الارتفاع وتفعيل شريط التمرير */
 .code-box-wrapper pre,
 .code-box-wrapper pre[class*="language-"] {
-    /* تثبيت أقصى ارتفاع للصندوق ومنعه من إطالة الصفحة */
-    max-height: 250px !important;
-    /* تفعيل التمرير العمودي داخل الصندوق فقط */
-    overflow-y: auto !important;
-    /* تفعيل التمرير الأفقي للأسطر الطويلة */
-    overflow-x: auto !important;
-    /* توحيد لون خلفية الصندوق مع ألوان VS Code */
-    background-color: #1e1e1e !important;
-    /* إزالة أي هوامش خارجية تضيفها مكتبة التلوين */
+    /* إزالة الهوامش الخارجية التي تضيفها مكتبة Prism */
     margin: 0 !important;
     /* هوامش داخلية مريحة حول الكود */
     padding: 16px !important;
+    /* تثبيت أقصى ارتفاع للصندوق بـ 250 بكسل لمنع إطالة الصفحة */
+    max-height: 250px !important;
+    /* تفعيل شريط التمرير العمودي لتصفح الكود الكامل */
+    overflow-y: auto !important;
+    /* تفعيل شريط التمرير الأفقي للأسطر الطويلة */
+    overflow-x: auto !important;
+    /* الحفاظ على استقامة الأسطر البرمجية دون تداخل */
+    white-space: pre !important;
+    /* توحيد لون خلفية الصندوق مع ألوان VS Code */
+    background-color: #1e1e1e !important;
+    /* خط الأكواد البرمجية وحجمه */
+    font-family: 'Fira Code', monospace !important;
+    font-size: 0.85rem !important;
+    line-height: 1.6 !important;
 }
 
+/* =========================================================
+   3. تخصيص شكل شريط التمرير (Scrollbar) داخل الصندوق الأسود
+   ========================================================= */
+
+/* تحديد عرض وارتفاع شريط التمرير */
+.code-box-wrapper pre::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+/* لون مسار خلفية شريط التمرير */
+.code-box-wrapper pre::-webkit-scrollbar-track {
+    background: #141414;
+}
+
+/* لون مقبض التمرير المتحرك */
+.code-box-wrapper pre::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 4px;
+}
+
+/* تغيير لون مقبض التمرير عند وضع الفأرة عليه */
+.code-box-wrapper pre::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
