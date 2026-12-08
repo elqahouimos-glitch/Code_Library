@@ -272,3 +272,36 @@ body {
     /* تباعد مريح بين السطور */
     line-height: 1.6;
 }
+/* منطقة عرض النص البرمجي داخل الصندوق الأسود */
+.code-box-wrapper pre {
+    /* إزالة الهوامش الخارجية الافتراضية */
+    margin: 0;
+    /* هوامش داخلية مريحة حول الكود */
+    padding: 16px;
+    /* تحديد أقصى ارتفاع للصندوق الأسود عند عرض الملفات الطويلة */
+    max-height: 350px;
+    /* تفعيل التمرير العمودي داخل الصندوق الأسود للأكواد الطويلة */
+    overflow-y: auto;
+    /* إخفاء التمرير الأفقي */
+    overflow-x: hidden;
+    /* السماح بالتفاف الأسطر الطويلة تلقائياً */
+    white-space: pre-wrap;
+    /* كسر الكلمات الطويلة لمنع خروجها عن الإطار */
+    word-break: break-word;
+    /* لون النص الأبيض المائل للرمادي الفاتح */
+    color: #f8fafc;
+    /* خط الأكواد البرمجية */
+    font-family: 'Fira Code', monospace;
+    /* حجم خط مناسب للعرض */
+    font-size: 0.85rem;
+    /* تباعد مريح بين السطور */
+    line-height: 1.6;
+}
+/* توحيد لون خلفية الصندوق مع ثيم ألوان VS Code */
+.code-box-wrapper,
+.code-box-wrapper pre[class*="language-"] {
+    background-color: #1e1e1e !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+}
+
