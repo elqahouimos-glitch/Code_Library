@@ -1,7 +1,8 @@
-# تحديث ملف script.js لإضافة كلاسات التلوين المطابقة لـ VS Code تلقائياً
+# إعادة بناء ملف script.js بالكامل بشكل نظيف وسليم مع سحب الأكواد الكاملة وتفعيل التلوين
 python -c '
 import os, json
 
+# قائمة تعريف البطاقات الأساسية
 cards = [
     {"file": "Card.html", "title": "بطاقة عرض خفيفة", "desc": "تصميم بطاقة متناسقة تضم صورة وعنواناً ووصفاً وزر تفاعل.", "lang": "HTML"},
     {"file": "border.html", "title": "أشكال إطارات الأزرار", "desc": "مرجع بصري لجميع أنواع الحدود في CSS (متصل، منقط، متقطع...).", "lang": "CSS"},
@@ -14,13 +15,15 @@ cards = [
     {"file": "modal.html", "title": "نافذة منبثقة (Modal)", "desc": "صندوق حوار منبثق لعرض التنبيهات أو النماذج فوق الصفحة.", "lang": "HTML"}
 ]
 
+# قراءة الكود الكامل الفعلي من كل ملف موجود في المجلد
 for c in cards:
     if os.path.exists(c["file"]):
         with open(c["file"], "r", encoding="utf-8") as f:
             c["code"] = f.read()
     else:
-        c["code"] = f"<!-- الملف {c[\"file\"]} غير موجود في المجلد -->"
+        c["code"] = "<!-- الملف غير موجود في المجلد -->"
 
+# كتابة ملف script.js السليم والنهائي
 js_content = f"""// مصفوفة تحتوي على كافة البطاقات مع الأكواد الكاملة المسحوبة من الملفات الحقيقية
 const cardsData = {json.dumps(cards, ensure_ascii=False, indent=4)};
 
@@ -34,9 +37,6 @@ const container = document.getElementById("cardsContainer");
 cardsData.forEach(item => {{
     const card = document.createElement("article");
     card.className = "code-card";
-    // تحديد كلاس اللغة لتلوين الكود بأسلوب VS Code
-    const prismLang = item.lang === "JS" ? "language-javascript" : "language-html";
-    
     card.innerHTML = `
         <div class="card-header" onclick="toggleCard(this)">
             <div class="card-top-bar">
@@ -53,14 +53,14 @@ cardsData.forEach(item => {{
             </div>
             <div class="code-box-wrapper">
                 <span class="lang-badge">${{item.lang}}</span>
-                <pre class="${{prismLang}}"><code class="${{prismLang}}">${{escapeHTML(item.code)}}</code></pre>
+                <pre class="language-html"><code class="language-html">${{escapeHTML(item.code)}}</code></pre>
             </div>
         </div>
     `;
     container.appendChild(card);
 }});
 
-// تفعيل التلوين البرمجي على جميع الصناديق فور تحميل الصفحة
+// تفعيل التلوين البرمجي بألوان VS Code فور تحميل البطاقات
 if (typeof Prism !== "undefined") {{
     Prism.highlightAll();
 }}
@@ -92,5 +92,5 @@ function copyCode(buttonElement) {{
 with open("script.js", "w", encoding="utf-8") as out:
     out.write(js_content)
 
-print("✅ تم تفعيل ألوان VS Code في script.js بنجاح!")
+print("✅ تم إصلاح script.js بنجاح!")
 '
