@@ -1,180 +1,210 @@
-/* =========================================================
-   1. التنسيقات الأساسية للصفحة والبطاقات
-   ========================================================= */
+/* تعريف الوزن الخفيف للخط المحلي */
+@font-face {
+    font-family: 'CairoLocal';
+    src: url('fonts/Cairo-Light.ttf') format('truetype');
+    font-weight: 300;
+}
+
+/* تعريف الوزن العادي للخط المحلي */
+@font-face {
+    font-family: 'CairoLocal';
+    src: url('fonts/Cairo-Regular.ttf') format('truetype');
+    font-weight: 400;
+}
+
+/* تعريف الوزن المتوسط للخط المحلي */
+@font-face {
+    font-family: 'CairoLocal';
+    src: url('fonts/Cairo-Medium.ttf') format('truetype');
+    font-weight: 500;
+}
+
+/* تعريف الوزن شبه العريض للخط المحلي */
+@font-face {
+    font-family: 'CairoLocal';
+    src: url('fonts/Cairo-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+}
+
+/* تعريف الوزن العريض للخط المحلي */
+@font-face {
+    font-family: 'CairoLocal';
+    src: url('fonts/Cairo-Bold.ttf') format('truetype');
+    font-weight: 700;
+}
+
+/* تعريف الوزن العريض جداً للخط المحلي */
+@font-face {
+    font-family: 'CairoLocal';
+    src: url('fonts/Cairo-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+}
+
+/* ضبط الصندوق لجميع عناصر الصفحة */
 * {
-    /* احتساب الحواف والهوامش ضمن العرض الكلي للعنصر */
     box-sizing: border-box;
-    /* إزالة الهوامش الخارجية الافتراضية */
     margin: 0;
-    /* إزالة الهوامش الداخلية الافتراضية */
     padding: 0;
 }
 
+/* تنسيق جسم الصفحة الرئيسي بالخط المحلي */
 body {
-    /* تعيين الخط العربي الأساسي للصفحة */
-    font-family: 'Cairo', sans-serif;
-    /* لون خلفية الصفحة الفاتح */
+    font-family: 'CairoLocal', sans-serif;
     background-color: #f8fafc;
-    /* لون النصوص الأساسي */
     color: #1e293b;
-    /* هوامش داخلية حول محتوى الصفحة */
-    padding: 40px 20px;
-    /* تباعد مريح بين السطور */
+    padding-bottom: 50px;
     line-height: 1.6;
 }
 
-/* تنسيق ترويسة الصفحة الرئيسية */
+/* تنسيق الهيدر الكحلي الغامق */
 .header {
-    /* توسيط النصوص في المنتصف */
+    background-color: #0a192f;
+    color: #ffffff;
+    padding: 25px 20px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* حاوية تنظيم الصور والنص داخل الهيدر */
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* الصورة المربعة على جهة اليمين */
+.header-square-img {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+/* النصوص البيضاء في منتصف الهيدر */
+.header-text {
     text-align: center;
-    /* تحديد أقصى عرض للترويسة */
-    max-width: 800px;
-    /* توسيط الترويسة وإضافة هامش سفلي */
-    margin: 0 auto 40px;
+    flex: 1;
 }
 
-.header h1 {
-    /* حجم خط العنوان الرئيسي */
+.header-text h1 {
     font-size: 2rem;
-    /* لون العنوان الداكن */
-    color: #0f172a;
-    /* مسافة أسفل العنوان */
-    margin-bottom: 10px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 8px;
 }
 
-.header p {
-    /* لون الوصف الرمادي */
-    color: #64748b;
-    /* حجم خط الوصف */
+.header-text p {
+    color: #e2e8f0;
     font-size: 1.05rem;
+}
+
+/* الصورة الدائرية (الشعار) على جهة اليسار */
+.header-circle-logo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ffffff;
+    background-color: #ffffff;
 }
 
 /* شبكة عرض البطاقات بشكل متجاوب */
 .library-grid {
-    /* تفعيل نظام الشبكة (CSS Grid) */
     display: grid;
-    /* استبدل 340px بـ 280px ليناسب جميع شاشات الهواتف الصغيرة دون قص الجانب */
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    /* المسافة الفاصلة بين البطاقات */
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
     gap: 24px;
-    /* أقصى عرض للشبكة */
     max-width: 1200px;
-    /* توسيط الشبكة في منتصف الشاشة */
     margin: 0 auto;
-    /* منع تمدد ارتفاع البطاقات المجاورة عند فتح قائمة واحدة */
+    padding: 0 20px;
     align-items: start;
 }
 
 /* تصميم البطاقة الواحدة */
 .code-card {
-    /* لون خلفية البطاقة الأبيض */
     background: #ffffff;
-    /* إطار خفيف حول البطاقة */
     border: 1px solid #e2e8f0;
-    /* تدوير زوايا البطاقة */
     border-radius: 12px;
-    /* هوامش داخلية للبطاقة */
     padding: 20px;
-    /* ظل خفيف لإبراز البطاقة */
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-    /* حركة ناعمة عند التفاعل */
     transition: all 0.3s ease;
-    /* منع تمدد عرض البطاقة بسبب الكود الطويل */
-    min-width: 0;
+    position: relative;
+    overflow: visible;
 }
 
-.code-card:hover {
-    /* تغيير لون الإطار عند تمرير الفأرة */
-    border-color: #cbd5e1;
-    /* زيادة وضوح الظل عند تمرير الفأرة */
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+/* رفع أولوية البطاقة المفتوحة فوق البطاقات المجاورة */
+.code-card.active {
+    z-index: 50;
 }
 
-/* الجزء العلوي القابل للنقر لفتح وإغلاق القائمة المنسدلة */
+/* رأس البطاقة القابل للنقر */
 .card-header {
-    /* تغيير شكل المؤشر ليدل على قابلية النقر */
     cursor: pointer;
-    /* ترتيب العناصر عمودياً */
     display: flex;
     flex-direction: column;
-    /* المسافة بين عناصر الرأس */
     gap: 10px;
-    /* منع تحديد النص بالخطأ عند النقر المتكرر */
     user-select: none;
 }
 
-/* شريط الشارة العلوية وسهم القائمة المنسدلة */
+/* شريط الشارة العلوية وسهم القائمة */
 .card-top-bar {
     display: flex;
-    /* توزيع العناصر على طرفي الشريط */
     justify-content: space-between;
     align-items: center;
 }
 
-/* شارة اسم الملف مثل Card.html */
+/* شارة اسم الملف */
 .file-badge {
     background-color: #eff6ff;
     color: #2563eb;
-    font-family: 'Fira Code', monospace;
+    font-family: monospace;
     font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: 700;
     padding: 4px 12px;
     border-radius: 6px;
-    /* عرض اسم الملف من اليسار لليمين */
     direction: ltr;
 }
 
-/* نص وسهم القائمة المنسدلة */
+/* سهم القائمة المنسدلة */
 .dropdown-arrow {
     font-size: 0.85rem;
     color: #64748b;
     font-weight: 600;
-    transition: color 0.3s ease;
 }
 
-/* تغيير لون نص السهم عند فتح البطاقة */
 .code-card.active .dropdown-arrow {
     color: #2563eb;
 }
 
-/* عنوان البطاقة */
+/* عنوان البطاقة ووصفها */
 .card-title {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: 700;
     color: #0f172a;
 }
 
-/* وصف البطاقة */
 .card-desc {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     color: #64748b;
 }
-
-/* =========================================================
-   2. تنسيقات القائمة المنسدلة وصندوق الكود الأسود (VS Code)
-   ========================================================= */
-
 /* حاوية القائمة المنسدلة المخفية افتراضياً */
 .code-dropdown {
     display: none;
     margin-top: 18px;
     padding-top: 15px;
     border-top: 1px dashed #e2e8f0;
-    animation: fadeIn 0.3s ease;
+    position: relative;
 }
 
-/* إظهار القائمة المنسدلة عند إضافة كلاس active للبطاقة */
+/* إظهار القائمة المنسدلة عند فتح البطاقة */
 .code-card.active .code-dropdown {
     display: block;
 }
 
-/* حركة ظهور ناعمة للقائمة المنسدلة */
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-6px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* شريط الأزرار (نسخ الكود + معاينة الصفحة) */
+/* شريط أزرار النسخ والمعاينة */
 .code-actions {
     display: flex;
     gap: 10px;
@@ -184,16 +214,15 @@ body {
 /* التصميم المشترك للأزرار */
 .action-btn {
     flex: 1;
-    padding: 8px 12px;
+    padding: 8px 10px;
     border: none;
     border-radius: 6px;
-    font-family: 'Cairo', sans-serif;
+    font-family: 'CairoLocal', sans-serif;
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
     text-align: center;
     text-decoration: none;
-    transition: background-color 0.2s ease;
 }
 
 /* زر نسخ الكود */
@@ -202,11 +231,6 @@ body {
     color: #ffffff;
 }
 
-.copy-btn:hover {
-    background-color: #334155;
-}
-
-/* لون زر النسخ بعد نجاح العملية */
 .copy-btn.copied {
     background-color: #16a34a;
 }
@@ -218,116 +242,44 @@ body {
     border: 1px solid #bfdbfe;
 }
 
-.preview-btn:hover {
-    background-color: #dbeafe;
+/* حجز مساحة فارغة داخل البطاقة تعادل ارتفاع الصندوق المفتوح */
+.code-dropdown-spacer {
+    height: 260px;
 }
 
-/* صندوق الكود الأسود المطابق لثيم VS Code Dark+ */
+/* الصندوق الأسود القابل للسحب لتكبيره */
 .code-box-wrapper {
-    background-color: #1e1e1e !important;
-    border-radius: 8px;
-    overflow: hidden;
-    direction: ltr;
-    text-align: left;
-    border: 1px solid #333333;
-}
-
-/* الشارة البرتقالية لاسم اللغة أعلى الصندوق الأسود */
-.lang-badge {
-    display: inline-block;
-    background-color: #c25934;
-    color: #ffffff;
-    font-family: 'Fira Code', monospace;
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 4px 14px;
-    border-bottom-right-radius: 6px;
-}
-
-/* منطقة عرض النص البرمجي مع تثبيت الارتفاع وتفعيل شريط التمرير */
-.code-box-wrapper pre,
-.code-box-wrapper pre[class*="language-"] {
-    /* إزالة الهوامش الخارجية التي تضيفها مكتبة Prism */
-    margin: 0 !important;
-    /* هوامش داخلية مريحة حول الكود */
-    padding: 16px !important;
-    /* تثبيت أقصى ارتفاع للصندوق بـ 250 بكسل لمنع إطالة الصفحة */
-    max-height: 250px !important;
-    /* تفعيل شريط التمرير العمودي لتصفح الكود الكامل */
-    overflow-y: auto !important;
-    /* تفعيل شريط التمرير الأفقي للأسطر الطويلة */
-    overflow-x: auto !important;
-    /* الحفاظ على استقامة الأسطر البرمجية دون تداخل */
-    white-space: pre !important;
-    /* توحيد لون خلفية الصندوق مع ألوان VS Code */
-    background-color: #1e1e1e !important;
-    /* خط الأكواد البرمجية وحجمه */
-    font-family: 'Fira Code', monospace !important;
-    font-size: 0.85rem !important;
-    line-height: 1.6 !important;
-}
-
-/* =========================================================
-   3. تخصيص شكل شريط التمرير (Scrollbar) داخل الصندوق الأسود
-   ========================================================= */
-
-/* تحديد عرض وارتفاع شريط التمرير */
-.code-box-wrapper pre::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-}
-
-/* لون مسار خلفية شريط التمرير */
-.code-box-wrapper pre::-webkit-scrollbar-track {
-    background: #141414;
-}
-
-/* لون مقبض التمرير المتحرك */
-.code-box-wrapper pre::-webkit-scrollbar-thumb {
-    background: #475569;
-    border-radius: 4px;
-}
-
-/* تغيير لون مقبض التمرير عند وضع الفأرة عليه */
-.code-box-wrapper pre::-webkit-scrollbar-thumb:hover {
-    background: #64748b;
-}
-/* =========================================================
-   4. تحسين سطوع ووضوح ألوان الأكواد داخل الصندوق الأسود
-   ========================================================= */
-
-/* منطقة عرض النص البرمجي مع إمكانية السحب بالماوس لتوسيع الصندوق */
-/* =========================================================
-   2. تنسيقات القائمة المنسدلة وصندوق الكود الأسود (VS Code)
-   ========================================================= */
-
-/* السماح للبطاقة بالتمدد فوق البطاقات المجاورة عند تكبير الصندوق */
-.code-card {
-    position: relative;
-    overflow: visible !important;
-}
-
-/* حاوية الصندوق الأسود القابلة للتكبير بالسحب */
-.code-box-wrapper {
-    background-color: #1e1e1e !important;
+    background-color: #1e1e1e;
     border-radius: 8px;
     direction: ltr;
     text-align: left;
     border: 1px solid #3c3c3c;
-    /* السماح للمستخدم بسحب الصندوق لتكبيره طولاً وعرضاً */
     resize: both;
     overflow: auto;
-    /* تحديد الأبعاد الابتدائية والحد الأدنى */
     width: 100%;
     height: 250px;
-    min-width: 250px;
+    min-width: 240px;
     min-height: 150px;
-    max-width: 90vw;
-    position: relative;
-    z-index: 10;
+    max-width: 85vw;
+    position: absolute;
+    top: 55px;
+    z-index: 100;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
-/* الشارة البرتقالية لاسم اللغة أعلى الصندوق الأسود */
+/* تمدد الصندوق نحو اليسار للبطاقات الموجودة في النصف الأيمن */
+.code-card.expand-left .code-box-wrapper {
+    right: 0;
+    left: auto;
+}
+
+/* تمدد الصندوق نحو اليمين للبطاقات الموجودة في النصف الأيسر */
+.code-card.expand-right .code-box-wrapper {
+    left: 0;
+    right: auto;
+}
+
+/* الشارة البرتقالية لاسم اللغة أعلى الصندوق */
 .lang-badge {
     position: sticky;
     top: 0;
@@ -335,147 +287,53 @@ body {
     display: inline-block;
     background-color: #c25934;
     color: #ffffff;
-    font-family: 'Fira Code', monospace;
+    font-family: monospace;
     font-size: 0.75rem;
     font-weight: 700;
     padding: 4px 14px;
     border-bottom-right-radius: 6px;
-    z-index: 2;
 }
 
-/* منطقة عرض النص البرمجي بألوان ساطعة وواضحة تماماً */
+/* تنسيق النص البرمجي داخل الصندوق */
 .code-box-wrapper pre {
-    margin: 0 !important;
-    padding: 16px !important;
-    background-color: transparent !important;
-    color: #f1f5f9 !important;
-    font-family: 'Fira Code', monospace !important;
-    font-size: 0.85rem !important;
-    line-height: 1.6 !important;
-    white-space: pre !important;
+    margin: 0;
+    padding: 16px;
+    color: #f1f5f9;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    white-space: pre;
 }
 
-/* =========================================================
-   3. ألوان محرر VS Code الساطعة (تلوين مباشر ومضمون 100%)
-   ========================================================= */
+/* ألوان محرر VS Code الساطعة */
+.vs-comment { color: #6a9955; font-style: italic; }
+.vs-tag { color: #569cd6; }
+.vs-attr { color: #9cdcfe; }
+.vs-string { color: #ce9178; }
 
-/* لون التعليقات البرمجية (أخضر واضح) */
-.vs-comment { color: #6a9955 !important; font-style: italic; }
-
-/* لون وسوم HTML (أزرق ساطع) */
-.vs-tag { color: #569cd6 !important; }
-
-/* لون أسماء الخصائص في HTML و CSS (سماوي فاتح) */
-.vs-attr { color: #9cdcfe !important; }
-
-/* لون النصوص والقيم بين علامات التنصيص (برتقالي فاتح) */
-.vs-string { color: #ce9178 !important; }
-
-/* ضبط اتجاه القائمة المنسدلة ليرتكز الصندوق من اليسار ويتمدد نحو داخل الشاشة */
-.code-dropdown {
-    display: none;
-    margin-top: 18px;
-    padding-top: 15px;
-    border-top: 1px dashed #e2e8f0;
-    direction: ltr;
-    animation: fadeIn 0.3s ease;
+/* تخصيص شريط التمرير وزاوية السحب البرتقالية */
+.code-box-wrapper::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
 }
 
-/* إبقاء أزرار النسخ والمعاينة بالاتجاه العربي الصحيح */
-.code-actions {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 12px;
-    direction: rtl;
+.code-box-wrapper::-webkit-scrollbar-track {
+    background: #141414;
 }
 
-/* حاوية الصندوق الأسود القابلة للتكبير بالسحب نحو داخل الشاشة */
-.code-box-wrapper {
-    background-color: #1e1e1e !important;
-    border-radius: 8px;
-    direction: ltr;
-    text-align: left;
-    border: 1px solid #3c3c3c;
-    /* السماح بسحب الصندوق لتكبيره طولاً وعرضاً */
-    resize: both;
-    overflow: auto;
-    /* تحديد الأبعاد الابتدائية والحد الأقصى لمنع الخروج عن الشاشة */
-    width: 100%;
-    height: 250px;
-    min-width: 250px;
-    min-height: 150px;
-    max-width: calc(100vw - 60px);
-    position: relative;
-    left: 0;
-    z-index: 20;
-}
-/* ضبط اتجاه القائمة المنسدلة ليرتكز الصندوق من اليسار ويتمدد نحو داخل الشاشة */
-.code-dropdown {
-    display: none;
-    margin-top: 18px;
-    padding-top: 15px;
-    border-top: 1px dashed #e2e8f0;
-    direction: ltr;
-    animation: fadeIn 0.3s ease;
+.code-box-wrapper::-webkit-scrollbar-thumb {
+    background: #4b5563;
+    border-radius: 5px;
 }
 
-/* إبقاء أزرار النسخ والمعاينة بالاتجاه العربي الصحيح */
-.code-actions {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 12px;
-    direction: rtl;
+.code-box-wrapper::-webkit-resizer {
+    background-color: #c25934;
 }
 
-/* حاوية الصندوق الأسود القابلة للتكبير بالسحب نحو داخل الشاشة */
-.code-box-wrapper {
-    background-color: #1e1e1e !important;
-    border-radius: 8px;
-    direction: ltr;
-    text-align: left;
-    border: 1px solid #3c3c3c;
-    /* السماح بسحب الصندوق لتكبيره طولاً وعرضاً */
-    resize: both;
-    overflow: auto;
-    /* تحديد الأبعاد الابتدائية والحد الأقصى لمنع الخروج عن الشاشة */
-    width: 100%;
-    height: 250px;
-    min-width: 250px;
-    min-height: 150px;
-    max-width: calc(100vw - 60px);
-    position: relative;
-    left: 0;
-    z-index: 20;
-}
-
-
-/* تلوين التعليقات البرمجية باللون الأخضر الفاتح الواضح مثل VS Code */
-.token.comment,
-.token.prolog,
-.token.doctype,
-.token.cdata {
-    color: #6a9955 !important;
-}
-
-/* تلوين الوسوم (Tags) باللون الأزرق الساطع */
-.token.tag,
-.token.keyword {
-    color: #569cd6 !important;
-}
-
-/* تلوين أسماء الخصائص (Attributes) باللون السماوي الفاتح */
-.token.attr-name,
-.token.property {
-    color: #9cdcfe !important;
-}
-
-/* تلوين القيم والنصوص (Strings) باللون البرتقالي الفاتح */
-.token.attr-value,
-.token.string {
-    color: #ce9178 !important;
-}
-
-/* تلوين علامات الترقيم والأقواس باللون الرمادي الفاتح */
-.token.punctuation {
-    color: #d4d4d4 !important;
+/* تجاوب الهيدر مع شاشات الهواتف الصغيرة */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        text-align: center;
+    }
 }

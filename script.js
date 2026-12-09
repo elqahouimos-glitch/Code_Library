@@ -1,6 +1,4 @@
-// مصفوفة تحتوي على بيانات جميع بطاقات مكتبة الأكواد
-// مصفوفة شاملة تحتوي على جميع ملفات مكتبة الأكواد الـ 16 الظاهرة في مشروعك
-// مصفوفة شاملة تحتوي على جميع ملفات مكتبة الأكواد الـ 17 الظاهرة في مشروعك
+// مصفوفة شاملة تحتوي على جميع ملفات مكتبة الأكواد الـ 17
 const cardsData = [
   // 1. بطاقة عرض خفيفة
   {
@@ -72,49 +70,49 @@ const cardsData = [
     desc: "مرجع لتنسيق العناوين والفقرات وأنواع القوائم المرتبة وغير المرتبة.",
     lang: "HTML",
   },
-  // 11. التخطيط الشبكي والمرن (مضاف)
+  // 11. التخطيط الشبكي والمرن
   {
     file: "flexbox-grid.html",
     title: "تخطيط Flexbox و Grid",
     desc: "أمثلة عملية لتوزيع العناصر وبناء الشبكات المتجاوبة في CSS.",
     lang: "CSS",
   },
-  // 12. التأثيرات الحركية (مضاف)
+  // 12. التأثيرات الحركية
   {
     file: "animations-effects.html",
     title: "الحركات والتأثيرات البصرية",
     desc: "تأثيرات انتقال وحركة سلسة (Transitions & Animations) للعناصر.",
     lang: "CSS",
   },
-  // 13. عارض الصور المتحرك (مضاف)
+  // 13. عارض الصور المتحرك
   {
     file: "slider.html",
     title: "عارض الصور (Slider)",
     desc: "شرائح عرض تفاعلية للتنقل بين الصور أو البطاقات بسلاسة.",
     lang: "JS",
   },
-  // 14. نظام التبويبات (مضاف)
+  // 14. نظام التبويبات
   {
     file: "tabs.html",
     title: "نظام التبويبات (Tabs)",
     desc: "تقسيم المحتوى إلى تبويبات متعددة للتبديل بينها دون إعادة تحميل.",
     lang: "JS",
   },
-  // 15. الإشعارات المنبثقة السريعة (مضاف)
+  // 15. الإشعارات المنبثقة السريعة
   {
     file: "toast.html",
     title: "إشعارات سريعة (Toast)",
     desc: "رسائل تنبيه أنيقة تظهر وتختفي تلقائياً في زاوية الشاشة.",
     lang: "JS",
   },
-  // 16. تنسيق الصور والوسائط (مضاف)
+  // 16. تنسيق الصور والوسائط
   {
     file: "media.html",
     title: "الصور والوسائط المتعددة",
     desc: "طرق عرض وتنسيق الصور والفيديوهات بشكل متجاوب مع جميع الشاشات.",
     lang: "HTML",
   },
-  // 17. تجربة الترجمة وتعدد اللغات (مضاف)
+  // 17. تجربة الترجمة وتعدد اللغات
   {
     file: "test_translet.html",
     title: "تعدد اللغات والترجمة",
@@ -123,8 +121,7 @@ const cardsData = [
   },
 ];
 
-// دالة لتلوين الكود بألوان VS Code الساطعة مباشرة دون الحاجة لمكتبات خارجية
-// دالة ذكية لتلوين الكود بألوان VS Code في خطوة واحدة دون تداخل الكلاسات
+// دالة ذكية لتلوين الكود بألوان VS Code في تمريرة واحدة دون تداخل
 function highlightVSCode(rawCode) {
   // تأمين رموز HTML الأساسية أولاً
   const escaped = rawCode
@@ -132,32 +129,36 @@ function highlightVSCode(rawCode) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
 
-  // فحص وتلوين التعليقات، النصوص، الوسوم، والخصائص في تمريرة واحدة لمنع التداخل
+  // تلوين التعليقات، النصوص، الوسوم، والخصائص في خطوة واحدة
   return escaped.replace(
     /(&lt;!--[\s\S]*?--&gt;|\/\*[\s\S]*?\*\/)|(".*?"|'.*?')|(&lt;\/?[a-zA-Z0-9-]+)|(\b[a-zA-Z-]+)(?==)/g,
     function (match, comment, str, tag, attr) {
       // تلوين التعليقات باللون الأخضر
       if (comment) return `<span class="vs-comment">${comment}</span>`;
-      // تلوين النصوص بين علامات التنصيص باللون البرتقالي
+      // تلوين النصوص باللون البرتقالي
       if (str) return `<span class="vs-string">${str}</span>`;
-      // تلوين وسوم HTML باللون الأزرق الساطع
+      // تلوين الوسوم باللون الأزرق
       if (tag) return `<span class="vs-tag">${tag}</span>`;
-      // تلوين أسماء الخصائص باللون السماوي الفاتح
+      // تلوين الخصائص باللون السماوي
       if (attr) return `<span class="vs-attr">${attr}</span>`;
-      // إرجاع باقي النص كما هو
+      // إرجاع النص العادي كما هو
       return match;
     },
   );
 }
-
-// الوصول إلى حاوية الشبكة وبناء البطاقات
+// الوصول إلى حاوية الشبكة في صفحة HTML
 const container = document.getElementById("cardsContainer");
 
+// المرور على كل عنصر في المصفوفة وبناء بطاقته
 cardsData.forEach((item) => {
+  // إنشاء عنصر البطاقة
   const card = document.createElement("article");
+  // إضافة كلاس التنسيق
   card.className = "code-card";
+  // تخزين اسم الملف لاستخدامه عند الفتح
   card.dataset.file = item.file;
 
+  // بناء محتوى البطاقة الداخلي
   card.innerHTML = `
         <div class="card-header" onclick="toggleCard(this)">
             <div class="card-top-bar">
@@ -172,53 +173,89 @@ cardsData.forEach((item) => {
                 <button class="action-btn copy-btn" onclick="copyCode(this)">📋 نسخ الكود</button>
                 <a href="${item.file}" target="_blank" class="action-btn preview-btn">👁️ معاينة الصفحة</a>
             </div>
-            <div class="code-box-wrapper" title="اسحب الزاوية السفلية اليمنى لتكبير الصندوق">
+            <div class="code-dropdown-spacer"></div>
+            <div class="code-box-wrapper" title="اسحب الزاوية البرتقالية لتكبير الصندوق">
                 <span class="lang-badge">${item.lang}</span>
                 <pre><code>جاري تحميل الكود...</code></pre>
             </div>
         </div>
     `;
+
+  // إضافة البطاقة إلى الشبكة
   container.appendChild(card);
 });
 
-// دالة فتح وإغلاق القائمة المنسدلة وسحب محتوى الملف وتلوينه
+// دالة فتح وإغلاق القائمة المنسدلة وتحديد اتجاه التمدد الذكي
 async function toggleCard(headerElement) {
+  // الوصول إلى عنصر البطاقة الأب
   const card = headerElement.parentElement;
+  // تبديل حالة الفتح والإغلاق
   card.classList.toggle("active");
 
+  // تحديث نص السهم حسب الحالة
   const arrow = headerElement.querySelector(".dropdown-arrow");
   const isOpen = card.classList.contains("active");
   arrow.textContent = isOpen ? "▲ إخفاء الكود" : "▼ عرض الكود";
 
+  // تحديد موقع البطاقة في الشاشة لضبط اتجاه التمدد نحو الداخل
+  if (isOpen) {
+    // حساب إحداثيات البطاقة بالنسبة للشاشة
+    const rect = card.getBoundingClientRect();
+    // حساب منتصف عرض الشاشة
+    const screenCenter = window.innerWidth / 2;
+    // إزالة أي اتجاه سابق
+    card.classList.remove("expand-left", "expand-right");
+
+    // إذا كانت البطاقة في النصف الأيمن تتمدد نحو اليسار، وإذا كانت في الأيسر تتمدد نحو اليمين
+    if (rect.left + rect.width / 2 > screenCenter) {
+      card.classList.add("expand-left");
+    } else {
+      card.classList.add("expand-right");
+    }
+  }
+
+  // جلب محتوى الملف الكامل وتلوينه عند الفتح لأول مرة
   if (isOpen && !card.dataset.loaded) {
+    // تحديد عنصر الكود
     const codeElement = card.querySelector("pre code");
+    // الحصول على اسم الملف
     const fileName = card.dataset.file;
 
     try {
+      // طلب الملف من الخادم
       const response = await fetch(`./${fileName}`);
+      // التأكد من وجود الملف
       if (!response.ok) throw new Error("تعذر العثور على الملف");
-
+      // قراءة النص الكامل
       const fullCode = await response.text();
-      // تطبيق التلوين الساطع مباشرة
+      // تلوين الكود وعرضه داخل الصندوق
       codeElement.innerHTML = highlightVSCode(fullCode);
+      // تسجيل أن الملف تم تحميله
       card.dataset.loaded = "true";
     } catch (error) {
+      // رسالة تنبيه عند الفتح بدون خادم
       codeElement.textContent =
         "⚠️ افتح الموقع عبر رابط GitHub Pages أو Live Server لعرض الكود.";
     }
   }
 }
 
-// دالة نسخ الكود البرمجي الصافي إلى الحافظة
+// دالة نسخ الكود البرمجي الكامل إلى الحافظة
 function copyCode(buttonElement) {
+  // الوصول إلى حاوية القائمة المنسدلة
   const dropdown = buttonElement.closest(".code-dropdown");
+  // استخراج النص الصافي للكود
   const codeText = dropdown.querySelector("pre code").innerText;
 
+  // نسخ النص إلى الحافظة
   navigator.clipboard.writeText(codeText).then(() => {
+    // حفظ النص الأصلي للزر
     const originalText = buttonElement.innerText;
+    // تغيير نص ولون الزر للتأكيد
     buttonElement.innerText = "✅ تم النسخ!";
     buttonElement.classList.add("copied");
 
+    // إعادة الزر لحالته الطبيعية بعد ثانيتين
     setTimeout(() => {
       buttonElement.innerText = originalText;
       buttonElement.classList.remove("copied");
