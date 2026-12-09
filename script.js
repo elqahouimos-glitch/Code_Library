@@ -372,9 +372,10 @@ function filterCards() {
 const scrollTopBtn = document.getElementById("scrollTopBtn");
 
 // مراقبة حركة التمرير (Scroll) في نافذة المتصفح
+// مراقبة حركة التمرير (Scroll) في نافذة المتصفح
 window.addEventListener("scroll", () => {
-  // إذا نزل المستخدم مسافة تتجاوز 250 بكسل، نظهر الزر العائم
-  if (window.scrollY > 250) {
+  // إذا نزل المستخدم مسافة تتجاوز 100 بكسل فقط، نظهر الزر العائم فوراً
+  if (window.scrollY > 100 || document.documentElement.scrollTop > 100) {
     // إظهار الزر العائم
     scrollTopBtn.style.display = "block";
   } else {
