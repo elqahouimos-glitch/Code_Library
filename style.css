@@ -519,10 +519,36 @@ body {
         max-width: 280px;
         height: 140px;
     }
-    .header-circle-logo {
-        width: 85px;
-        height: 85px;
+    /* شاشات الهواتف الصغيرة لمنع أي قص جانبي وضبط ترتيب الهيدر */
+@media (max-width: 768px) {
+    /* إزالة الهامش العلوي الإضافي على الهاتف */
+    body {
+        padding-top: 0;
     }
+    /* جعل الهيدر مرناً على الهاتف */
+    .header {
+        position: relative;
+        padding: 20px 15px;
+        margin-bottom: 25px;
+    }
+    /* ترتيب عناصر الهيدر عمودياً في المنتصف */
+    .header-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    /* ضبط عرض الصورة اليمنى على الهاتف */
+    .header-square-img {
+        width: 100%;
+        max-width: 280px;
+        height: 140px;
+    }
+    /* التعديل المطلوب: إخفاء الصورة الدائرية (اللوجو) على شاشات الهواتف فقط */
+    .header-circle-logo {
+        display: none;
+    }
+}
+
     .header-text h1 {
         font-size: 1.35rem;
     }
