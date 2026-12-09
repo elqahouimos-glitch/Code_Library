@@ -304,56 +304,92 @@ let currentCategory = "ALL";
 
 // دالة تغيير التصنيف عند الضغط على أحد أزرار اللغات
 function setCategory(category, clickedButton) {
-    // تحديث المتغير بالتصنيف الجديد المختار
-    currentCategory = category;
+  // تحديث المتغير بالتصنيف الجديد المختار
+  currentCategory = category;
 
-    // إزالة كلاس التفعيل من جميع أزرار الفلترة
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-        btn.classList.remove("active");
-    });
+  // إزالة كلاس التفعيل من جميع أزرار الفلترة
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.classList.remove("active");
+  });
 
-    // إضافة كلاس التفعيل للزر الذي ضغط عليه المستخدم الآن
-    clickedButton.classList.add("active");
+  // إضافة كلاس التفعيل للزر الذي ضغط عليه المستخدم الآن
+  clickedButton.classList.add("active");
 
-    // استدعاء دالة التصفية لتحديث البطاقات المعروضة فوراً
-    filterCards();
+  // استدعاء دالة التصفية لتحديث البطاقات المعروضة فوراً
+  filterCards();
 }
 
 // دالة تصفية البطاقات بناءً على نص البحث والتصنيف المختار معاً
 function filterCards() {
-    // قراءة النص المكتوب في مربع البحث وتحويله لحروف صغيرة
-    const searchText = document.getElementById("searchInput").value.toLowerCase().trim();
-    // جلب جميع البطاقات الموجودة في الشبكة
-    const allCards = document.querySelectorAll(".code-card");
-    // متغير لحساب عدد البطاقات المطابقة
-    let visibleCount = 0;
+  // قراءة النص المكتوب في مربع البحث وتحويله لحروف صغيرة
+  const searchText = document
+    .getElementById("searchInput")
+    .value.toLowerCase()
+    .trim();
+  // جلب جميع البطاقات الموجودة في الشبكة
+  const allCards = document.querySelectorAll(".code-card");
+  // متغير لحساب عدد البطاقات المطابقة
+  let visibleCount = 0;
 
-    // المرور على كل بطاقة لفحص مدى مطابقتها للبحث والتصنيف
-    allCards.forEach(card => {
-        // استخراج عنوان البطاقة ووصفها واسم ملفها
-        const title = card.querySelector(".card-title").textContent.toLowerCase();
-        const desc = card.querySelector(".card-desc").textContent.toLowerCase();
-        const badge = card.querySelector(".file-badge").textContent.toLowerCase();
-        // قراءة لغة البطاقة المخزنة مسبقاً
-        const cardLang = card.dataset.lang;
+  // المرور على كل بطاقة لفحص مدى مطابقتها للبحث والتصنيف
+  allCards.forEach((card) => {
+    // استخراج عنوان البطاقة ووصفها واسم ملفها
+    const title = card.querySelector(".card-title").textContent.toLowerCase();
+    const desc = card.querySelector(".card-desc").textContent.toLowerCase();
+    const badge = card.querySelector(".file-badge").textContent.toLowerCase();
+    // قراءة لغة البطاقة المخزنة مسبقاً
+    const cardLang = card.dataset.lang;
 
-        // التحقق من تطابق التصنيف (الكل أو نفس اللغة المختارة)
-        const matchesCategory = (currentCategory === "ALL") || (cardLang === currentCategory);
-        // التحقق من وجود كلمة البحث في العنوان أو الوصف أو اسم الملف
-        const matchesSearch = title.includes(searchText) || desc.includes(searchText) || badge.includes(searchText);
+    // التحقق من تطابق التصنيف (الكل أو نفس اللغة المختارة)
+    const matchesCategory =
+      currentCategory === "ALL" || cardLang === currentCategory;
+    // التحقق من وجود كلمة البحث في العنوان أو الوصف أو اسم الملف
+    const matchesSearch =
+      title.includes(searchText) ||
+      desc.includes(searchText) ||
+      badge.includes(searchText);
 
-        // إظهار البطاقة إذا حققت الشرطين معاً، وإخفاؤها إن لم تطابق
-        if (matchesCategory && matchesSearch) {
-            card.style.display = "block";
-            visibleCount++;
-        } else {
-            card.style.display = "none";
-        }
-    });
-
-    // إظهار رسالة عدم وجود نتائج إذا كان العدد يساوي صفراً
-    const noResultsMsg = document.getElementById("noResultsMsg");
-    if (noResultsMsg) {
-        noResultsMsg.style.display = (visibleCount === 0) ? "block" : "none";
+    // إظهار البطاقة إذا حققت الشرطين معاً، وإخفاؤها إن لم تطابق
+    if (matchesCategory && matchesSearch) {
+      card.style.display = "block";
+      visibleCount++;
+    } else {
+      card.style.display = "none";
     }
+  });
+
+  // إظهار رسالة عدم وجود نتائج إذا كان العدد يساوي صفراً
+  const noResultsMsg = document.getElementById("noResultsMsg");
+  if (noResultsMsg) {
+    noResultsMsg.style.display = visibleCount === 0 ? "block" : "none";
+  }
+}
+// =========================================================
+// برمجة الزر العائم للعودة السريعة إلى الأعلى (Scroll to Top)
+// =========================================================
+
+// الوصول إلى عنصر الزر العائم في الصفحة
+const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+// مراقبة حركة التمرير (Scroll) في نافذة المتصفح
+window.addEventListener("scroll", () => {
+  // إذا نزل المستخدم مسافة تتجاوز 250 بكسل، نظهر الزر العائم
+  if (window.scrollY > 250) {
+    // إظهار الزر العائم
+    scrollTopBtn.style.display = "block";
+  } else {
+    // إخفاء الزر العائم عند العودة لأعلى الصفحة
+    scrollTopBtn.style.display = "none";
+  }
+});
+
+// دالة إرجاع الصفحة إلى الأعلى بانسيابية عند النقر على الزر
+function scrollToTop() {
+  // تنفيذ التمرير السلس إلى النقطة صفر في أعلى الصفحة
+  window.scrollTo({
+    // تحديد الوجهة في أقصى أعلى الصفحة
+    top: 0,
+    // جعل حركة الصعود ناعمة وسلسة بدلاً من القفز المفاجئ
+    behavior: "smooth",
+  });
 }
