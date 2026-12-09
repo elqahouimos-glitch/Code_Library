@@ -55,61 +55,88 @@ body {
     padding-bottom: 50px;
     line-height: 1.6;
 }
-
 /* تنسيق الهيدر الكحلي الغامق */
 .header {
+    /* خلفية بلون كحلي غامق */
     background-color: #0a192f;
+    /* لون الكتابة بالأبيض */
     color: #ffffff;
-    padding: 25px 20px;
+    /* إزالة الهوامش الجانبية لتلتصق الصورة بحافة الهيدر */
+    padding: 0;
+    /* مسافة فاصلة أسفل الهيدر */
     margin-bottom: 40px;
+    /* ظل خفيف أسفل الهيدر */
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    /* إخفاء أي زوائد خارج حدود الهيدر */
+    overflow: hidden;
 }
 
 /* حاوية تنظيم الصور والنص داخل الهيدر */
 .header-container {
-    max-width: 1200px;
-    margin: 0 auto;
+    /* السماح للحاوية بأخذ كامل عرض الشاشة */
+    width: 100%;
+    /* تفعيل نظام العرض المرن لتوزيع العناصر أفقياً */
     display: flex;
+    /* محاذاة العناصر عمودياً في المنتصف */
     align-items: center;
+    /* توزيع المسافات بين العناصر */
     justify-content: space-between;
-    gap: 20px;
+    /* مسافة فاصلة تمنع تداخل النص مع الصور */
+    gap: 30px;
+    /* هوامش داخلية من جهة اليسار فقط للشعار الدائري */
+    padding-left: 30px;
 }
 
-/* الصورة المربعة على جهة اليمين */
+/* تكبير الصورة المربعة على جهة اليمين كما حددت في الرسم */
 .header-square-img {
-    width: 110px;
-    height: 110px;
+    /* توسيع عرض الصورة المربعة لتملأ المساحة المحددة */
+    width: 340px;
+    /* ارتفاع متناسق يملأ ارتفاع الهيدر بالكامل */
+    height: 160px;
+    /* تغطية المساحة بالكامل دون تشوه */
     object-fit: cover;
-    border-radius: 8px;
-    border: 2px solid rgba(255, 255, 255, 0.2);
+    /* إزالة التدوير لتكون مربعة تماماً */
+    border-radius: 0;
+    /* تدرج شفاف ناعم من جهة اليسار لتندمج مع خلفية الهيدر الكحلية */
+    mask-image: linear-gradient(to left, black 75%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, black 75%, transparent 100%);
 }
 
-/* النصوص البيضاء في منتصف الهيدر */
+/* تنسيق النصوص في منتصف الهيدر وإزاحتها قليلاً نحو اليسار */
 .header-text {
+    /* توسيط النصوص */
     text-align: center;
+    /* السماح للنص بأخذ المساحة المتاحة */
     flex: 1;
+    /* إزاحة النص قليلاً نحو اليسار لتجنب الاقتراب من الصورة اليمنى */
+    padding-right: 15px;
+    padding-left: 15px;
 }
 
+/* تنسيق العنوان الرئيسي الأبيض */
 .header-text h1 {
     font-size: 2rem;
     font-weight: 800;
     color: #ffffff;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
+/* تنسيق الوصف الأبيض داخل الهيدر */
 .header-text p {
     color: #e2e8f0;
     font-size: 1.05rem;
 }
 
-/* الصورة الدائرية (الشعار) على جهة اليسار */
+/* تنسيق الصورة الدائرية (الشعار) على جهة اليسار */
 .header-circle-logo {
-    width: 100px;
-    height: 100px;
+    width: 105px;
+    height: 105px;
     border-radius: 50%;
     object-fit: cover;
     border: 3px solid #ffffff;
     background-color: #ffffff;
+    /* منع انكماش الشعار الدائري */
+    flex-shrink: 0;
 }
 
 /* شبكة عرض البطاقات بشكل متجاوب */
@@ -248,84 +275,87 @@ body {
 }
 
 /* الصندوق الأسود القابل للسحب لتكبيره */
+/* الصندوق الأسود مع نقل مقبض السحب إلى الزاوية السفلية اليسرى */
 .code-box-wrapper {
+    /* لون خلفية VS Code الداكن */
     background-color: #1e1e1e;
+    /* تدوير الزوايا */
     border-radius: 8px;
-    direction: ltr;
-    text-align: left;
+    /* ضبط اتجاه الحاوية RTL لكي يظهر مقبض السحب في الزاوية السفلية اليسرى */
+    direction: rtl;
+    /* إطار رمادي داكن */
     border: 1px solid #3c3c3c;
+    /* تفعيل خاصية السحب لتكبير الصندوق */
     resize: both;
+    /* تفعيل شريط التمرير */
     overflow: auto;
+    /* العرض الابتدائي */
     width: 100%;
+    /* الارتفاع الابتدائي */
     height: 250px;
+    /* أقل عرض مسموح به */
     min-width: 240px;
+    /* أقل ارتفاع مسموح به */
     min-height: 150px;
+    /* أقصى عرض لمنع الخروج عن الشاشة */
     max-width: 85vw;
+    /* تموضع مطلق للتحكم في موضع الصندوق */
     position: absolute;
-    top: 55px;
+    /* إنزال الصندوق قليلاً لأسفل حتى لا يغطي زر معاينة الصفحة */
+    top: 62px;
+    /* طبقة عرض عليا */
     z-index: 100;
+    /* ظل قوي لإبراز الصندوق */
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
-/* تمدد الصندوق نحو اليسار للبطاقات الموجودة في النصف الأيمن */
-.code-card.expand-left .code-box-wrapper {
-    right: 0;
-    left: auto;
-}
-
-/* تمدد الصندوق نحو اليمين للبطاقات الموجودة في النصف الأيسر */
-.code-card.expand-right .code-box-wrapper {
-    left: 0;
-    right: auto;
-}
-
-/* الشارة البرتقالية لاسم اللغة أعلى الصندوق */
-.lang-badge {
-    position: sticky;
-    top: 0;
-    left: 0;
-    display: inline-block;
-    background-color: #c25934;
-    color: #ffffff;
-    font-family: monospace;
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 4px 14px;
-    border-bottom-right-radius: 6px;
-}
-
-/* تنسيق النص البرمجي داخل الصندوق */
+/* إعادة اتجاه النص البرمجي داخل الصندوق ليبقى من اليسار لليمين (LTR) */
 .code-box-wrapper pre {
+    /* إزالة الهوامش الخارجية */
     margin: 0;
+    /* هوامش داخلية مريحة */
     padding: 16px;
+    /* اتجاه الكود البرمجي الصحيح من اليسار لليمين */
+    direction: ltr;
+    /* محاذاة الكود لليسار */
+    text-align: left;
+    /* لون النص الأبيض الساطع */
     color: #f1f5f9;
+    /* خط مخصص للأكواد */
     font-family: 'Consolas', 'Courier New', monospace;
+    /* حجم خط الكود */
     font-size: 0.85rem;
+    /* تباعد السطور */
     line-height: 1.6;
+    /* الحفاظ على تنسيق المسافات والأسطر */
     white-space: pre;
 }
 
-/* ألوان محرر VS Code الساطعة */
-.vs-comment { color: #6a9955; font-style: italic; }
-.vs-tag { color: #569cd6; }
-.vs-attr { color: #9cdcfe; }
-.vs-string { color: #ce9178; }
-
-/* تخصيص شريط التمرير وزاوية السحب البرتقالية */
-.code-box-wrapper::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+/* الشارة البرتقالية لاسم اللغة أعلى الصندوق الأسود */
+.lang-badge {
+    /* تثبيت الشارة في الزاوية العلوية */
+    position: sticky;
+    top: 0;
+    right: 0;
+    /* عرض كعنصر سطري كتلي */
+    display: inline-block;
+    /* لون خلفية برتقالي */
+    background-color: #c25934;
+    /* نص أبيض */
+    color: #ffffff;
+    /* خط مخصص للأكواد */
+    font-family: monospace;
+    /* حجم الخط */
+    font-size: 0.75rem;
+    /* وزن الخط */
+    font-weight: 700;
+    /* هوامش داخلية */
+    padding: 4px 14px;
+    /* تدوير الزاوية السفلية اليسرى */
+    border-bottom-left-radius: 6px;
 }
 
-.code-box-wrapper::-webkit-scrollbar-track {
-    background: #141414;
-}
-
-.code-box-wrapper::-webkit-scrollbar-thumb {
-    background: #4b5563;
-    border-radius: 5px;
-}
-
+/* إبراز مقبض السحب في الزاوية السفلية اليسرى باللون البرتقالي */
 .code-box-wrapper::-webkit-resizer {
     background-color: #c25934;
 }
@@ -334,6 +364,13 @@ body {
 @media (max-width: 768px) {
     .header-container {
         flex-direction: column;
-        text-align: center;
+        padding: 20px;
+    }
+    .header-square-img {
+        width: 100%;
+        height: 140px;
+        mask-image: none;
+        -webkit-mask-image: none;
+        border-radius: 8px;
     }
 }
