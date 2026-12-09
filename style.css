@@ -115,7 +115,9 @@ body {
     font-size: 0.92rem;
     line-height: 1.6;
 }
-
+.header span{
+    color: orange;
+}
 /* الصورة الدائرية (الشعار) في أقصى اليسار على نفس السطر */
 .header-circle-logo {
     width: 95px;
