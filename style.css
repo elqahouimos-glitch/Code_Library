@@ -296,11 +296,27 @@ body {
    4. تحسين سطوع ووضوح ألوان الأكواد داخل الصندوق الأسود
    ========================================================= */
 
-/* جعل اللون الأساسي للنص البرمجي أبيض ساطع وواضح جداً */
+/* منطقة عرض النص البرمجي مع إمكانية السحب بالماوس لتوسيع الصندوق */
 .code-box-wrapper pre,
-.code-box-wrapper code {
-    color: #e2e8f0 !important;
-    text-shadow: none !important;
+.code-box-wrapper pre[class*="language-"] {
+    /* إزالة الهوامش الخارجية الافتراضية */
+    margin: 0 !important;
+    /* هوامش داخلية مريحة حول الكود */
+    padding: 16px !important;
+    /* الارتفاع الافتراضي للصندوق قبل السحب */
+    height: 250px;
+    /* السماح للمستخدم بسحب زاوية الصندوق بالماوس لتوسيعه طولاً وعرضاً */
+    resize: both !important;
+    /* إظهار أشرطة التمرير ومقبض السحب في الزاوية السفلية */
+    overflow: auto !important;
+    /* الحفاظ على استقامة الأسطر البرمجية دون تداخل */
+    white-space: pre !important;
+    /* توحيد لون خلفية الصندوق مع ألوان VS Code */
+    background-color: #1e1e1e !important;
+    /* خط الأكواد البرمجية وحجمه */
+    font-family: 'Fira Code', monospace !important;
+    font-size: 0.85rem !important;
+    line-height: 1.6 !important;
 }
 
 /* تلوين التعليقات البرمجية باللون الأخضر الفاتح الواضح مثل VS Code */
