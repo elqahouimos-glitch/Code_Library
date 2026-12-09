@@ -57,32 +57,30 @@ const cardsData = [
 ];
 
 // دالة لتلوين الكود بألوان VS Code الساطعة مباشرة دون الحاجة لمكتبات خارجية
+// دالة ذكية لتلوين الكود بألوان VS Code في خطوة واحدة دون تداخل الكلاسات
 function highlightVSCode(rawCode) {
-  // 1. تأمين الرموز الخاصة أولاً
-  let code = rawCode
+  // تأمين رموز HTML الأساسية أولاً
+  const escaped = rawCode
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
 
-  // 2. تلوين التعليقات البرمجية في HTML و CSS
-  code = code.replace(
-    /(&lt;!--[\s\S]*?--&gt;|\/\*[\s\S]*?\*\/)/g,
-    '<span class="vs-comment">$1</span>',
+  // فحص وتلوين التعليقات، النصوص، الوسوم، والخصائص في تمريرة واحدة لمنع التداخل
+  return escaped.replace(
+    /(&lt;!--[\s\S]*?--&gt;|\/\*[\s\S]*?\*\/)|(".*?"|'.*?')|(&lt;\/?[a-zA-Z0-9-]+)|(\b[a-zA-Z-]+)(?==)/g,
+    function (match, comment, str, tag, attr) {
+      // تلوين التعليقات باللون الأخضر
+      if (comment) return `<span class="vs-comment">${comment}</span>`;
+      // تلوين النصوص بين علامات التنصيص باللون البرتقالي
+      if (str) return `<span class="vs-string">${str}</span>`;
+      // تلوين وسوم HTML باللون الأزرق الساطع
+      if (tag) return `<span class="vs-tag">${tag}</span>`;
+      // تلوين أسماء الخصائص باللون السماوي الفاتح
+      if (attr) return `<span class="vs-attr">${attr}</span>`;
+      // إرجاع باقي النص كما هو
+      return match;
+    },
   );
-
-  // 3. تلوين النصوص بين علامات التنصيص
-  code = code.replace(/(".*?"|'.*?')/g, '<span class="vs-string">$1</span>');
-
-  // 4. تلوين وسوم HTML الأساسية
-  code = code.replace(
-    /(&lt;\/?[a-zA-Z0-9-]+)/g,
-    '<span class="vs-tag">$1</span>',
-  );
-
-  // 5. تلوين أسماء الخصائص داخل الوسوم
-  code = code.replace(/\s([a-zA-Z-]+)=/g, ' <span class="vs-attr">$1</span>=');
-
-  return code;
 }
 
 // الوصول إلى حاوية الشبكة وبناء البطاقات

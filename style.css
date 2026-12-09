@@ -371,28 +371,81 @@ body {
 /* لون النصوص والقيم بين علامات التنصيص (برتقالي فاتح) */
 .vs-string { color: #ce9178 !important; }
 
-/* =========================================================
-   4. تخصيص شكل شريط التمرير (Scrollbar) ومقبض السحب
-   ========================================================= */
-
-.code-box-wrapper::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+/* ضبط اتجاه القائمة المنسدلة ليرتكز الصندوق من اليسار ويتمدد نحو داخل الشاشة */
+.code-dropdown {
+    display: none;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px dashed #e2e8f0;
+    direction: ltr;
+    animation: fadeIn 0.3s ease;
 }
 
-.code-box-wrapper::-webkit-scrollbar-track {
-    background: #141414;
+/* إبقاء أزرار النسخ والمعاينة بالاتجاه العربي الصحيح */
+.code-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+    direction: rtl;
 }
 
-.code-box-wrapper::-webkit-scrollbar-thumb {
-    background: #4b5563;
-    border-radius: 5px;
+/* حاوية الصندوق الأسود القابلة للتكبير بالسحب نحو داخل الشاشة */
+.code-box-wrapper {
+    background-color: #1e1e1e !important;
+    border-radius: 8px;
+    direction: ltr;
+    text-align: left;
+    border: 1px solid #3c3c3c;
+    /* السماح بسحب الصندوق لتكبيره طولاً وعرضاً */
+    resize: both;
+    overflow: auto;
+    /* تحديد الأبعاد الابتدائية والحد الأقصى لمنع الخروج عن الشاشة */
+    width: 100%;
+    height: 250px;
+    min-width: 250px;
+    min-height: 150px;
+    max-width: calc(100vw - 60px);
+    position: relative;
+    left: 0;
+    z-index: 20;
+}
+/* ضبط اتجاه القائمة المنسدلة ليرتكز الصندوق من اليسار ويتمدد نحو داخل الشاشة */
+.code-dropdown {
+    display: none;
+    margin-top: 18px;
+    padding-top: 15px;
+    border-top: 1px dashed #e2e8f0;
+    direction: ltr;
+    animation: fadeIn 0.3s ease;
 }
 
-/* إبراز زاوية السحب في أسفل يمين الصندوق لتسهيل الإمساك بها */
-.code-box-wrapper::-webkit-resizer {
-    background-color: #c25934;
-    border-radius: 2px;
+/* إبقاء أزرار النسخ والمعاينة بالاتجاه العربي الصحيح */
+.code-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+    direction: rtl;
+}
+
+/* حاوية الصندوق الأسود القابلة للتكبير بالسحب نحو داخل الشاشة */
+.code-box-wrapper {
+    background-color: #1e1e1e !important;
+    border-radius: 8px;
+    direction: ltr;
+    text-align: left;
+    border: 1px solid #3c3c3c;
+    /* السماح بسحب الصندوق لتكبيره طولاً وعرضاً */
+    resize: both;
+    overflow: auto;
+    /* تحديد الأبعاد الابتدائية والحد الأقصى لمنع الخروج عن الشاشة */
+    width: 100%;
+    height: 250px;
+    min-width: 250px;
+    min-height: 150px;
+    max-width: calc(100vw - 60px);
+    position: relative;
+    left: 0;
+    z-index: 20;
 }
 
 
