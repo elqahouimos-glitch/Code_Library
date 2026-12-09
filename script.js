@@ -119,6 +119,19 @@ const cardsData = [
     desc: "نموذج لتبديل لغة واتجاه الصفحة بين العربية والإنجليزية.",
     lang: "JS",
   },
+  // 18. أوامر Git الأساسية (بطاقة جديدة بدون ملف HTML)
+  {
+    // عنوان الشارة العلوية
+    badge: "Git Commands",
+    // عنوان البطاقة الرئيسي
+    title: "أوامر Git الأساسية للرفع",
+    // وصف مختصر للبطاقة
+    desc: "أهم أوامر الطرفية لتهيئة المستودع وحفظ التعديلات ورفعها إلى GitHub.",
+    // اسم اللغة الذي يظهر في الشارة البرتقالية
+    lang: "BASH",
+    // الكود النصي الذي سيظهر مباشرة داخل الصندوق الأسود
+    code: `# تهيئة مستودع جديد\ngit init\n\n# إضافة جميع الملفات للتجهيز\ngit add .\n\n# حفظ التغييرات مع رسالة\ngit commit -m "تحديث جديد"\n\n# رفع التغييرات إلى GitHub\ngit push origin main`,
+  },
 ];
 
 // دالة ذكية لتلوين الكود بألوان VS Code في تمريرة واحدة دون تداخل
@@ -154,20 +167,35 @@ function highlightVSCode(rawCode) {
 const container = document.getElementById("cardsContainer");
 
 // المرور على كل عنصر في المصفوفة وبناء بطاقته
+// المرور على كل عنصر في المصفوفة وبناء بطاقته تلقائياً
 cardsData.forEach((item) => {
   // إنشاء عنصر البطاقة
   const card = document.createElement("article");
   // إضافة كلاس التنسيق
   card.className = "code-card";
-  // تخزين اسم الملف لاستخدامه عند الفتح
-  card.dataset.file = item.file;
+
+  // تحديد نص الشارة العلوية (اسم الملف أو اسم التصنيف)
+  const badgeText = item.file || item.badge || "Code";
+  // إظهار زر المعاينة فقط إذا كانت البطاقة مرتبطة بملف HTML حقيقي
+  const previewButtonHTML = item.file
+    ? `<a href="${item.file}" target="_blank" class="action-btn preview-btn">👁️ معاينة الصفحة</a>`
+    : "";
+
+  // إذا كان الكود مكتوباً مباشرة (مثل أوامر Git) نعرضه فوراً، وإلا ننتظر جلبه من الملف
+  const initialCode = item.code
+    ? highlightVSCode(item.code)
+    : "جاري تحميل الكود...";
+
+  // تخزين البيانات للاستخدام عند الفتح
+  if (item.file) card.dataset.file = item.file;
+  if (item.code) card.dataset.loaded = "true";
 
   // بناء محتوى البطاقة الداخلي
   card.innerHTML = `
         <div class="card-header" onclick="toggleCard(this)">
             <div class="card-top-bar">
                 <span class="dropdown-arrow">▼ عرض الكود</span>
-                <span class="file-badge">${item.file}</span>
+                <span class="file-badge">${badgeText}</span>
             </div>
             <h2 class="card-title">${item.title}</h2>
             <p class="card-desc">${item.desc}</p>
@@ -175,12 +203,12 @@ cardsData.forEach((item) => {
         <div class="code-dropdown">
             <div class="code-actions">
                 <button class="action-btn copy-btn" onclick="copyCode(this)">📋 نسخ الكود</button>
-                <a href="${item.file}" target="_blank" class="action-btn preview-btn">👁️ معاينة الصفحة</a>
+                ${previewButtonHTML}
             </div>
             <div class="code-dropdown-spacer"></div>
             <div class="code-box-wrapper" title="اسحب الزاوية البرتقالية لتكبير الصندوق">
                 <span class="lang-badge">${item.lang}</span>
-                <pre><code>جاري تحميل الكود...</code></pre>
+                <pre><code>${initialCode}</code></pre>
             </div>
         </div>
     `;
