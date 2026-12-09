@@ -292,3 +292,44 @@ body {
 .code-box-wrapper pre::-webkit-scrollbar-thumb:hover {
     background: #64748b;
 }
+/* =========================================================
+   4. تحسين سطوع ووضوح ألوان الأكواد داخل الصندوق الأسود
+   ========================================================= */
+
+/* جعل اللون الأساسي للنص البرمجي أبيض ساطع وواضح جداً */
+.code-box-wrapper pre,
+.code-box-wrapper code {
+    color: #e2e8f0 !important;
+    text-shadow: none !important;
+}
+
+/* تلوين التعليقات البرمجية باللون الأخضر الفاتح الواضح مثل VS Code */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+    color: #6a9955 !important;
+}
+
+/* تلوين الوسوم (Tags) باللون الأزرق الساطع */
+.token.tag,
+.token.keyword {
+    color: #569cd6 !important;
+}
+
+/* تلوين أسماء الخصائص (Attributes) باللون السماوي الفاتح */
+.token.attr-name,
+.token.property {
+    color: #9cdcfe !important;
+}
+
+/* تلوين القيم والنصوص (Strings) باللون البرتقالي الفاتح */
+.token.attr-value,
+.token.string {
+    color: #ce9178 !important;
+}
+
+/* تلوين علامات الترقيم والأقواس باللون الرمادي الفاتح */
+.token.punctuation {
+    color: #d4d4d4 !important;
+}
