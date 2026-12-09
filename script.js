@@ -122,30 +122,34 @@ const cardsData = [
 ];
 
 // دالة ذكية لتلوين الكود بألوان VS Code في تمريرة واحدة دون تداخل
+// دالة شاملة لتلوين أكواد HTML و CSS و JS بألوان VS Code الساطعة
 function highlightVSCode(rawCode) {
-  // تأمين رموز HTML الأساسية أولاً
+  // تأمين رموز HTML الأساسية لمنع تنفيذها كصفحة
   const escaped = rawCode
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;");
 
-  // تلوين التعليقات، النصوص، الوسوم، والخصائص في خطوة واحدة
+  // فحص وتلوين التعليقات، النصوص، الوسوم، الخصائص، والأرقام في خطوة واحدة
   return escaped.replace(
-    /(&lt;!--[\s\S]*?--&gt;|\/\*[\s\S]*?\*\/)|(".*?"|'.*?')|(&lt;\/?[a-zA-Z0-9-]+)|(\b[a-zA-Z-]+)(?==)/g,
-    function (match, comment, str, tag, attr) {
-      // تلوين التعليقات باللون الأخضر
+    /(&lt;!--[\s\S]*?--&gt;|\/\*[\s\S]*?\*\/|\/\/.*)|(".*?"|'.*?')|(&lt;\/?[a-zA-Z0-9-]+|\b(?:function|const|let|var|return|if|else|async|await)\b)|(\b[a-zA-Z-]+)(?=\s*=|\s*:)|(\b\d+(?:px|rem|em|%|s|vh|vw)?\b)/g,
+    function (match, comment, str, tag, attr, num) {
+      // تلوين التعليقات البرمجية بالأخضر
       if (comment) return `<span class="vs-comment">${comment}</span>`;
-      // تلوين النصوص باللون البرتقالي
+      // تلوين النصوص بين علامات التنصيص بالبرتقالي
       if (str) return `<span class="vs-string">${str}</span>`;
-      // تلوين الوسوم باللون الأزرق
+      // تلوين الوسوم والكلمات المفتاحية بالأزرق
       if (tag) return `<span class="vs-tag">${tag}</span>`;
-      // تلوين الخصائص باللون السماوي
+      // تلوين خصائص HTML و CSS بالسماوي الفاتح
       if (attr) return `<span class="vs-attr">${attr}</span>`;
-      // إرجاع النص العادي كما هو
+      // تلوين الأرقام ووحدات القياس بالأخضر الفاتح
+      if (num) return `<span class="vs-number">${num}</span>`;
+      // إرجاع باقي النص كما هو
       return match;
     },
   );
 }
+
 // الوصول إلى حاوية الشبكة في صفحة HTML
 const container = document.getElementById("cardsContainer");
 
