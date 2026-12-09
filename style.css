@@ -297,27 +297,104 @@ body {
    ========================================================= */
 
 /* منطقة عرض النص البرمجي مع إمكانية السحب بالماوس لتوسيع الصندوق */
-.code-box-wrapper pre,
-.code-box-wrapper pre[class*="language-"] {
-    /* إزالة الهوامش الخارجية الافتراضية */
-    margin: 0 !important;
-    /* هوامش داخلية مريحة حول الكود */
-    padding: 16px !important;
-    /* الارتفاع الافتراضي للصندوق قبل السحب */
-    height: 250px;
-    /* السماح للمستخدم بسحب زاوية الصندوق بالماوس لتوسيعه طولاً وعرضاً */
-    resize: both !important;
-    /* إظهار أشرطة التمرير ومقبض السحب في الزاوية السفلية */
-    overflow: auto !important;
-    /* الحفاظ على استقامة الأسطر البرمجية دون تداخل */
-    white-space: pre !important;
-    /* توحيد لون خلفية الصندوق مع ألوان VS Code */
+/* =========================================================
+   2. تنسيقات القائمة المنسدلة وصندوق الكود الأسود (VS Code)
+   ========================================================= */
+
+/* السماح للبطاقة بالتمدد فوق البطاقات المجاورة عند تكبير الصندوق */
+.code-card {
+    position: relative;
+    overflow: visible !important;
+}
+
+/* حاوية الصندوق الأسود القابلة للتكبير بالسحب */
+.code-box-wrapper {
     background-color: #1e1e1e !important;
-    /* خط الأكواد البرمجية وحجمه */
+    border-radius: 8px;
+    direction: ltr;
+    text-align: left;
+    border: 1px solid #3c3c3c;
+    /* السماح للمستخدم بسحب الصندوق لتكبيره طولاً وعرضاً */
+    resize: both;
+    overflow: auto;
+    /* تحديد الأبعاد الابتدائية والحد الأدنى */
+    width: 100%;
+    height: 250px;
+    min-width: 250px;
+    min-height: 150px;
+    max-width: 90vw;
+    position: relative;
+    z-index: 10;
+}
+
+/* الشارة البرتقالية لاسم اللغة أعلى الصندوق الأسود */
+.lang-badge {
+    position: sticky;
+    top: 0;
+    left: 0;
+    display: inline-block;
+    background-color: #c25934;
+    color: #ffffff;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-bottom-right-radius: 6px;
+    z-index: 2;
+}
+
+/* منطقة عرض النص البرمجي بألوان ساطعة وواضحة تماماً */
+.code-box-wrapper pre {
+    margin: 0 !important;
+    padding: 16px !important;
+    background-color: transparent !important;
+    color: #f1f5f9 !important;
     font-family: 'Fira Code', monospace !important;
     font-size: 0.85rem !important;
     line-height: 1.6 !important;
+    white-space: pre !important;
 }
+
+/* =========================================================
+   3. ألوان محرر VS Code الساطعة (تلوين مباشر ومضمون 100%)
+   ========================================================= */
+
+/* لون التعليقات البرمجية (أخضر واضح) */
+.vs-comment { color: #6a9955 !important; font-style: italic; }
+
+/* لون وسوم HTML (أزرق ساطع) */
+.vs-tag { color: #569cd6 !important; }
+
+/* لون أسماء الخصائص في HTML و CSS (سماوي فاتح) */
+.vs-attr { color: #9cdcfe !important; }
+
+/* لون النصوص والقيم بين علامات التنصيص (برتقالي فاتح) */
+.vs-string { color: #ce9178 !important; }
+
+/* =========================================================
+   4. تخصيص شكل شريط التمرير (Scrollbar) ومقبض السحب
+   ========================================================= */
+
+.code-box-wrapper::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.code-box-wrapper::-webkit-scrollbar-track {
+    background: #141414;
+}
+
+.code-box-wrapper::-webkit-scrollbar-thumb {
+    background: #4b5563;
+    border-radius: 5px;
+}
+
+/* إبراز زاوية السحب في أسفل يمين الصندوق لتسهيل الإمساك بها */
+.code-box-wrapper::-webkit-resizer {
+    background-color: #c25934;
+    border-radius: 2px;
+}
+
 
 /* تلوين التعليقات البرمجية باللون الأخضر الفاتح الواضح مثل VS Code */
 .token.comment,

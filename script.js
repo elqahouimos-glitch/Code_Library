@@ -56,22 +56,43 @@ const cardsData = [
   },
 ];
 
-// دالة لتأمين رموز HTML حتى تظهر كنص برمجي ولا تُنفذ كصفحة
-function escapeHTML(str) {
-  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// دالة لتلوين الكود بألوان VS Code الساطعة مباشرة دون الحاجة لمكتبات خارجية
+function highlightVSCode(rawCode) {
+  // 1. تأمين الرموز الخاصة أولاً
+  let code = rawCode
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+
+  // 2. تلوين التعليقات البرمجية في HTML و CSS
+  code = code.replace(
+    /(&lt;!--[\s\S]*?--&gt;|\/\*[\s\S]*?\*\/)/g,
+    '<span class="vs-comment">$1</span>',
+  );
+
+  // 3. تلوين النصوص بين علامات التنصيص
+  code = code.replace(/(".*?"|'.*?')/g, '<span class="vs-string">$1</span>');
+
+  // 4. تلوين وسوم HTML الأساسية
+  code = code.replace(
+    /(&lt;\/?[a-zA-Z0-9-]+)/g,
+    '<span class="vs-tag">$1</span>',
+  );
+
+  // 5. تلوين أسماء الخصائص داخل الوسوم
+  code = code.replace(/\s([a-zA-Z-]+)=/g, ' <span class="vs-attr">$1</span>=');
+
+  return code;
 }
 
-// الوصول إلى حاوية الشبكة في صفحة HTML
+// الوصول إلى حاوية الشبكة وبناء البطاقات
 const container = document.getElementById("cardsContainer");
 
-// المرور على كل عنصر في المصفوفة وبناء بطاقته وإضافتها للصفحة
 cardsData.forEach((item) => {
-  // إنشاء عنصر البطاقة
   const card = document.createElement("article");
   card.className = "code-card";
   card.dataset.file = item.file;
 
-  // تعبئة محتوى البطاقة بالقائمة المنسدلة والأزرار وصندوق الكود الأسود
   card.innerHTML = `
         <div class="card-header" onclick="toggleCard(this)">
             <div class="card-top-bar">
@@ -86,74 +107,53 @@ cardsData.forEach((item) => {
                 <button class="action-btn copy-btn" onclick="copyCode(this)">📋 نسخ الكود</button>
                 <a href="${item.file}" target="_blank" class="action-btn preview-btn">👁️ معاينة الصفحة</a>
             </div>
-            <div class="code-box-wrapper">
+            <div class="code-box-wrapper" title="اسحب الزاوية السفلية اليمنى لتكبير الصندوق">
                 <span class="lang-badge">${item.lang}</span>
-                <pre class="language-html"><code class="language-html">جاري تحميل الكود...</code></pre>
+                <pre><code>جاري تحميل الكود...</code></pre>
             </div>
         </div>
     `;
-
-  // إضافة البطاقة الجاهزة إلى الشبكة الرئيسية
   container.appendChild(card);
 });
 
-// دالة فتح وإغلاق القائمة المنسدلة وسحب محتوى الملف الفعلي تلقائياً وتلوينه
-// دالة فتح وإغلاق القائمة المنسدلة وسحب محتوى الملف الفعلي تلقائياً وتلوينه
+// دالة فتح وإغلاق القائمة المنسدلة وسحب محتوى الملف وتلوينه
 async function toggleCard(headerElement) {
-  // الوصول إلى عنصر البطاقة الأب
   const card = headerElement.parentElement;
-  // تبديل حالة الفتح والإغلاق
   card.classList.toggle("active");
 
-  // تحديث نص السهم حسب الحالة
   const arrow = headerElement.querySelector(".dropdown-arrow");
   const isOpen = card.classList.contains("active");
   arrow.textContent = isOpen ? "▲ إخفاء الكود" : "▼ عرض الكود";
 
-  // إذا تم فتح البطاقة ولم يتم تحميل كود الملف بعد، نقوم بجلبه وتلوينه الآن
   if (isOpen && !card.dataset.loaded) {
     const codeElement = card.querySelector("pre code");
     const fileName = card.dataset.file;
 
     try {
-      // جلب محتوى الملف الكامل من الخادم أو GitHub Pages
       const response = await fetch(`./${fileName}`);
       if (!response.ok) throw new Error("تعذر العثور على الملف");
 
-      // قراءة النص الكامل للملف
       const fullCode = await response.text();
-      // وضع الكود كنص صافي داخل العنصر لتتمكن مكتبة Prism من تلوينه بدقة
-      codeElement.textContent = fullCode;
-
-      // تفعيل ألوان VS Code على هذا الصندوق تحديداً
-      if (window.Prism) {
-        Prism.highlightElement(codeElement);
-      }
-
-      // وضع علامة أن الملف تم تحميله لعدم تكرار الطلب
+      // تطبيق التلوين الساطع مباشرة
+      codeElement.innerHTML = highlightVSCode(fullCode);
       card.dataset.loaded = "true";
     } catch (error) {
-      // رسالة توضيحية في حال فتح الملف محلياً بدون خادم
       codeElement.textContent =
-        "⚠️ لعرض الكود الكامل وتلوينه، افتح الموقع عبر رابط GitHub Pages أو إضافة Live Server.";
+        "⚠️ افتح الموقع عبر رابط GitHub Pages أو Live Server لعرض الكود.";
     }
   }
 }
 
-// دالة نسخ الكود البرمجي الكامل إلى الحافظة
+// دالة نسخ الكود البرمجي الصافي إلى الحافظة
 function copyCode(buttonElement) {
-  // الوصول إلى حاوية القائمة المنسدلة
   const dropdown = buttonElement.closest(".code-dropdown");
-  // استخراج النص البرمجي الكامل من الصندوق الأسود
   const codeText = dropdown.querySelector("pre code").innerText;
 
-  // تنفيذ النسخ وتغيير شكل الزر مؤقتاً
   navigator.clipboard.writeText(codeText).then(() => {
     const originalText = buttonElement.innerText;
     buttonElement.innerText = "✅ تم النسخ!";
     buttonElement.classList.add("copied");
 
-    // إعادة الزر لحالته الطبيعية بعد ثانيتين
     setTimeout(() => {
       buttonElement.innerText = originalText;
       buttonElement.classList.remove("copied");
