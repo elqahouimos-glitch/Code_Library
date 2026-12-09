@@ -310,25 +310,18 @@ body {
 }
 
 /* إعادة اتجاه النص البرمجي داخل الصندوق ليبقى من اليسار لليمين (LTR) */
-.code-box-wrapper pre {
-    /* إزالة الهوامش الخارجية */
-    margin: 0;
-    /* هوامش داخلية مريحة */
-    padding: 16px;
-    /* اتجاه الكود البرمجي الصحيح من اليسار لليمين */
-    direction: ltr;
-    /* محاذاة الكود لليسار */
-    text-align: left;
-    /* لون النص الأبيض الساطع */
-    color: #f1f5f9;
-    /* خط مخصص للأكواد */
-    font-family: 'Consolas', 'Courier New', monospace;
-    /* حجم خط الكود */
-    font-size: 0.85rem;
-    /* تباعد السطور */
-    line-height: 1.6;
-    /* الحفاظ على تنسيق المسافات والأسطر */
-    white-space: pre;
+/* البطاقات في النصف الأيمن: زر السحب في الزاوية السفلية اليسرى */
+.code-card.expand-left .code-box-wrapper {
+    right: 0 !important;
+    left: auto !important;
+    direction: rtl !important;
+}
+
+/* البطاقات في النصف الأيسر: زر السحب في الزاوية السفلية اليمنى */
+.code-card.expand-right .code-box-wrapper {
+    left: 0 !important;
+    right: auto !important;
+    direction: ltr !important;
 }
 
 /* الشارة البرتقالية لاسم اللغة أعلى الصندوق الأسود */
