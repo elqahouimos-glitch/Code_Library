@@ -169,11 +169,15 @@ const container = document.getElementById("cardsContainer");
 
 // المرور على كل عنصر في المصفوفة وبناء بطاقته
 // المرور على كل عنصر في المصفوفة وبناء بطاقته تلقائياً
+// المرور على كل عنصر في المصفوفة وبناء بطاقته تلقائياً
 cardsData.forEach((item) => {
   // إنشاء عنصر البطاقة
   const card = document.createElement("article");
-  // إضافة كلاس التنسيق
+  // إضافة كلاس التنسيق للبطاقة
   card.className = "code-card";
+
+  // 👇 هذا هو مكان السطر الجديد: تخزين نوع اللغة في البطاقة لاستخدامه في الفلترة
+  card.dataset.lang = item.lang;
 
   // تحديد نص الشارة العلوية (اسم الملف أو اسم التصنيف)
   const badgeText = item.file || item.badge || "Code";

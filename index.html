@@ -43,7 +43,41 @@
           class="header-circle-logo"
         />
       </div>
-    </header>
+    </header>    <!-- ================== الإضافة الجديدة: شريط البحث والفلترة ================== -->
+    <section class="filter-section">
+        <!-- مربع البحث النصي للبحث بالاسم أو الوصف أو اسم الملف -->
+        <div class="search-box">
+            <!-- حقل إدخال نص البحث مع استدعاء دالة التصفية عند الكتابة -->
+            <input type="text" id="searchInput" placeholder="🔍 ابحث عن مكون، ملف، أو أمر برمجي (مثل: Grid, Modal, Git)..." oninput="filterCards()">
+        </div>
+
+        <!-- أزرار التصفية السريعة حسب نوع اللغة البرمجية -->
+        <div class="filter-buttons" id="filterButtons">
+            <!-- زر عرض جميع البطاقات (مفعّل افتراضياً) -->
+            <button class="filter-btn active" onclick="setCategory('ALL', this)">الكل</button>
+            <!-- زر تصفية بطاقات HTML -->
+            <button class="filter-btn" onclick="setCategory('HTML', this)">HTML</button>
+            <!-- زر تصفية بطاقات CSS -->
+            <button class="filter-btn" onclick="setCategory('CSS', this)">CSS</button>
+            <!-- زر تصفية بطاقات JavaScript -->
+            <button class="filter-btn" onclick="setCategory('JS', this)">JS</button>
+            <!-- زر تصفية بطاقات أوامر الطرفية -->
+            <button class="filter-btn" onclick="setCategory('BASH', this)">BASH / Git</button>
+        </div>
+    </section>
+    <!-- ================== نهاية الإضافة الجديدة ================== -->
+
+    <!-- حاوية الشبكة التي سيعبئها ملف الجافاسكربت بالبطاقات تلقائياً -->
+    <main class="library-grid" id="cardsContainer"></main>
+
+    <!-- رسالة تظهر فقط في حال عدم وجود نتائج مطابقة للبحث -->
+    <p id="noResultsMsg" class="no-results" style="display: none;">❌ لا توجد بطاقات مطابقة لبحثك، جرب كلمة أخرى.</p>
+
+    <!-- ربط ملف الجافاسكربت مع رقم إصدار حديث -->
+    <script src="script.js?v=19"></script>
+</body>
+</html>
+
 
     <!-- حاوية الشبكة التي سيعبئها ملف الجافاسكربت بالبطاقات تلقائياً -->
     <main class="library-grid" id="cardsContainer"></main>
