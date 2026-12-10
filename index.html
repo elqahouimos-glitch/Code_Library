@@ -37,33 +37,55 @@
         </div>
 
         <!-- الصورة الدائرية (الشعار) على جهة اليسار -->
+        <!-- الصورة الدائرية (الشعار الجديد بصيغة SVG عالية الدقة) على جهة اليسار -->
         <img
-          src="images/logo.png"
+          src="images/logo.svg"
+          alt="شعار مكتبة الأكواد"
+          class="header-circle-logo"
+        />
+
+        <!-- الصورة الدائرية (الشعار الجديد) على جهة اليسار -->
+        <img
+          src="images/logo.png?v=2"
           alt="شعار الموقع"
           class="header-circle-logo"
         />
       </div>
-    </header>    <!-- ================== الإضافة الجديدة: شريط البحث والفلترة ================== -->
+    </header>
+    <!-- ================== الإضافة الجديدة: شريط البحث والفلترة ================== -->
     <section class="filter-section">
-        <!-- مربع البحث النصي للبحث بالاسم أو الوصف أو اسم الملف -->
-        <div class="search-box">
-            <!-- حقل إدخال نص البحث مع استدعاء دالة التصفية عند الكتابة -->
-            <input type="text" id="searchInput" placeholder="🔍 ابحث عن مكون، ملف، أو أمر برمجي (مثل: Grid, Modal, Git)..." oninput="filterCards()">
-        </div>
+      <!-- مربع البحث النصي للبحث بالاسم أو الوصف أو اسم الملف -->
+      <div class="search-box">
+        <!-- حقل إدخال نص البحث مع استدعاء دالة التصفية عند الكتابة -->
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="🔍 ابحث عن مكون، ملف، أو أمر برمجي (مثل: Grid, Modal, Git)..."
+          oninput="filterCards()"
+        />
+      </div>
 
-        <!-- أزرار التصفية السريعة حسب نوع اللغة البرمجية -->
-        <div class="filter-buttons" id="filterButtons">
-            <!-- زر عرض جميع البطاقات (مفعّل افتراضياً) -->
-            <button class="filter-btn active" onclick="setCategory('ALL', this)">الكل</button>
-            <!-- زر تصفية بطاقات HTML -->
-            <button class="filter-btn" onclick="setCategory('HTML', this)">HTML</button>
-            <!-- زر تصفية بطاقات CSS -->
-            <button class="filter-btn" onclick="setCategory('CSS', this)">CSS</button>
-            <!-- زر تصفية بطاقات JavaScript -->
-            <button class="filter-btn" onclick="setCategory('JS', this)">JS</button>
-            <!-- زر تصفية بطاقات أوامر الطرفية -->
-            <button class="filter-btn" onclick="setCategory('BASH', this)">BASH / Git</button>
-        </div>
+      <!-- أزرار التصفية السريعة حسب نوع اللغة البرمجية -->
+      <div class="filter-buttons" id="filterButtons">
+        <!-- زر عرض جميع البطاقات (مفعّل افتراضياً) -->
+        <button class="filter-btn active" onclick="setCategory('ALL', this)">
+          الكل
+        </button>
+        <!-- زر تصفية بطاقات HTML -->
+        <button class="filter-btn" onclick="setCategory('HTML', this)">
+          HTML
+        </button>
+        <!-- زر تصفية بطاقات CSS -->
+        <button class="filter-btn" onclick="setCategory('CSS', this)">
+          CSS
+        </button>
+        <!-- زر تصفية بطاقات JavaScript -->
+        <button class="filter-btn" onclick="setCategory('JS', this)">JS</button>
+        <!-- زر تصفية بطاقات أوامر الطرفية -->
+        <button class="filter-btn" onclick="setCategory('BASH', this)">
+          BASH / Git
+        </button>
+      </div>
     </section>
     <!-- ================== نهاية الإضافة الجديدة ================== -->
 
@@ -71,13 +93,23 @@
     <main class="library-grid" id="cardsContainer"></main>
 
     <!-- رسالة تظهر فقط في حال عدم وجود نتائج مطابقة للبحث -->
-        <!-- رسالة تظهر فقط في حال عدم وجود نتائج مطابقة للبحث -->
-    <p id="noResultsMsg" class="no-results" style="display: none;">❌ لا توجد بطاقات مطابقة لبحثك، جرب كلمة أخرى.</p>
+    <!-- رسالة تظهر فقط في حال عدم وجود نتائج مطابقة للبحث -->
+    <p id="noResultsMsg" class="no-results" style="display: none">
+      ❌ لا توجد بطاقات مطابقة لبحثك، جرب كلمة أخرى.
+    </p>
     <!-- ================== الإضافة الجديدة: زر الصعود العائم ================== -->
     <!-- زر عائم يظهر عند النزول في الصفحة لإرجاع المستخدم إلى الأعلى بسلاسة -->
-    <button id="scrollTopBtn" class="scroll-top-btn" onclick="scrollToTop()" title="العودة إلى الأعلى">▲</button>
+    <button
+      id="scrollTopBtn"
+      class="scroll-top-btn"
+      onclick="scrollToTop()"
+      title="العودة إلى الأعلى"
+    >
+      ▲
+    </button>
     <!-- ================== نهاية الإضافة الجديدة ================== -->
 
     <!-- ربط ملف الجافاسكربت مع رقم إصدار حديث -->
     <script src="script.js?v=24"></script>
-</body>
+  </body>
+</html>
