@@ -170,6 +170,19 @@ const cardsData = [
         // تصنيف اللغة ليظهر ضمن زر HTML في الفلترة
         lang: "HTML"
     },
+    // 22. بطاقة أوامر إزالة وتثبيت حزمة أوفيس الشاملة (إضافة جديدة)
+    {
+        // عنوان الشارة العلوية للبطاقة
+        badge: "PowerShell / Office",
+        // عنوان البطاقة الرئيسي
+        title: "أوامر حذف أوفيس من الجذور وإعادة تثبيته",
+        // وصف مختصر لمحتوى البطاقة
+        desc: "مرجع مرتب لأوامر PowerShell الناجحة لإيقاف خدمات أوفيس، تنظيف بقاياه من السجل، وتثبيت نسخة جديدة نظيفة.",
+        // تصنيف اللغة ليظهر ضمن زر BASH / Git في الفلترة
+        lang: "BASH",
+        // مجموعة الأوامر مقسمة إلى 3 مراحل مع تعليق عربي فوق كل أمر
+        code: `# ==========================================\n# 1. إيقاف العمليات وحذف أوفيس من الجذور\n# ==========================================\n# إيقاف جميع برامج وخدمات أوفيس العالقة بالقوة\nStop-Process -Name "winword", "excel", "powerpnt", "outlook", "msaccess", "mspub", "officeclicktorun", "officec2rclient" -Force -ErrorAction SilentlyContinue\n\n# إيقاف خدمة التحديثات والتشغيل الخاصة بأوفيس\nStop-Service -Name "ClickToRunSvc" -Force -ErrorAction SilentlyContinue\n\n# حذف مجلدات أوفيس الرئيسية من مسارات البرامج وبيانات النظام\nRemove-Item -Path "C:\\Program Files\\Microsoft Office", "C:\\Program Files (x86)\\Microsoft Office", "C:\\ProgramData\\Microsoft\\Office", "$env:LOCALAPPDATA\\Microsoft\\Office" -Recurse -Force -ErrorAction SilentlyContinue\n\n# حذف اختصارات أوفيس القديمة المتبقية في قائمة ابدأ\nRemove-Item -Path "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Microsoft Office*", "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Word.lnk", "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Excel.lnk", "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\PowerPoint.lnk" -Recurse -Force -ErrorAction SilentlyContinue\n\n# تنظيف مفاتيح أوفيس من سجل النظام لمنع التعارض\nRemove-Item -Path "HKLM:\\SOFTWARE\\Microsoft\\Office", "HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Office", "HKCU:\\SOFTWARE\\Microsoft\\Office", "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\ClickToRunSvc" -Recurse -Force -ErrorAction SilentlyContinue\n\n# ==========================================\n# 2. إعداد وتثبيت حزمة أوفيس الكاملة (ODT)\n# ==========================================\n# الدخول إلى مجلد التثبيت الذي تم استخراج ملفات الأداة بداخله\ncd Offece\n\n# إنشاء ملف الإعدادات لتحديد تحميل أوفيس 64-بت بالعربية والإنجليزية\n'<Configuration><Add OfficeClientEdition="64" Channel="PerpetualVL2021"><Product ID="ProPlus2021Volume"><Language ID="en-us" /><Language ID="ar-sa" /></Product></Add><Display Level="Full" AcceptEULA="TRUE" /></Configuration>' | Out-File -FilePath "config.xml" -Encoding UTF8\n\n# بدء عملية التحميل والتثبيت المباشر من خوادم مايكروسوفت\n./setup.exe /configure config.xml\n\n# ==========================================\n# 3. تنظيف مجلدات التثبيت المؤقتة بعد الانتهاء\n# ==========================================\n# حذف مجلد التثبيت المؤقت من سطح المكتب\nRemove-Item -Path "$env:USERPROFILE\\Desktop\\Offece" -Recurse -Force -ErrorAction SilentlyContinue\n\n# حذف مجلد التثبيت المؤقت من القرص C\nRemove-Item -Path "C:\\OfficeSetup" -Recurse -Force -ErrorAction SilentlyContinue`
+    },
 
 ];
 
