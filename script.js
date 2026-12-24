@@ -184,6 +184,30 @@ const cardsData = [
         code: `# ==========================================\n# 1. إيقاف العمليات وحذف أوفيس من الجذور\n# ==========================================\n# إيقاف جميع برامج وخدمات أوفيس العالقة بالقوة\nStop-Process -Name "winword", "excel", "powerpnt", "outlook", "msaccess", "mspub", "officeclicktorun", "officec2rclient" -Force -ErrorAction SilentlyContinue\n\n# إيقاف خدمة التحديثات والتشغيل الخاصة بأوفيس\nStop-Service -Name "ClickToRunSvc" -Force -ErrorAction SilentlyContinue\n\n# حذف مجلدات أوفيس الرئيسية من مسارات البرامج وبيانات النظام\nRemove-Item -Path "C:\\Program Files\\Microsoft Office", "C:\\Program Files (x86)\\Microsoft Office", "C:\\ProgramData\\Microsoft\\Office", "$env:LOCALAPPDATA\\Microsoft\\Office" -Recurse -Force -ErrorAction SilentlyContinue\n\n# حذف اختصارات أوفيس القديمة المتبقية في قائمة ابدأ\nRemove-Item -Path "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Microsoft Office*", "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Word.lnk", "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Excel.lnk", "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\PowerPoint.lnk" -Recurse -Force -ErrorAction SilentlyContinue\n\n# تنظيف مفاتيح أوفيس من سجل النظام لمنع التعارض\nRemove-Item -Path "HKLM:\\SOFTWARE\\Microsoft\\Office", "HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Office", "HKCU:\\SOFTWARE\\Microsoft\\Office", "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\ClickToRunSvc" -Recurse -Force -ErrorAction SilentlyContinue\n\n# ==========================================\n# 2. إعداد وتثبيت حزمة أوفيس الكاملة (ODT)\n# ==========================================\n# الدخول إلى مجلد التثبيت الذي تم استخراج ملفات الأداة بداخله\ncd Offece\n\n# إنشاء ملف الإعدادات لتحديد تحميل أوفيس 64-بت بالعربية والإنجليزية\n'<Configuration><Add OfficeClientEdition="64" Channel="PerpetualVL2021"><Product ID="ProPlus2021Volume"><Language ID="en-us" /><Language ID="ar-sa" /></Product></Add><Display Level="Full" AcceptEULA="TRUE" /></Configuration>' | Out-File -FilePath "config.xml" -Encoding UTF8\n\n# بدء عملية التحميل والتثبيت المباشر من خوادم مايكروسوفت\n./setup.exe /configure config.xml\n\n# ==========================================\n# 3. تنظيف مجلدات التثبيت المؤقتة بعد الانتهاء\n# ==========================================\n# حذف مجلد التثبيت المؤقت من سطح المكتب\nRemove-Item -Path "$env:USERPROFILE\\Desktop\\Offece" -Recurse -Force -ErrorAction SilentlyContinue\n\n# حذف مجلد التثبيت المؤقت من القرص C\nRemove-Item -Path "C:\\OfficeSetup" -Recurse -Force -ErrorAction SilentlyContinue`
     },
 
+      // 23. بطاقة اختصارات Emmet السريعة (إضافة جديدة)
+  {
+    badge: "VS Code • Emmet",
+    title: "اختصارات Emmet لكتابة الكود بسرعة",
+    desc: "مرجع لأهم اختصارات HTML5 و CSS3 في محرر VS Code لإنشاء الهياكل والتنسيقات بضغطة Tab.",
+    lang: "HTML",
+    code: `<!-- 1. هيكل HTML5 كامل -->
+!
+
+<!-- 2. قائمة تنقل متداخلة مع تكرار وترقيم -->
+nav>ul>li.item$*5>a{رابط $}
+
+<!-- 3. بطاقة مشروع كاملة في سطر واحد -->
+.project-card>h3{عنوان المشروع}+p{وصف قصير}+.btns>a.btn*2
+
+/* 4. اختصارات CSS السريعة */
+df   /* display: flex; */
+jcc  /* justify-content: center; */
+aic  /* align-items: center; */
+dg   /* display: grid; */
+m10  /* margin: 10px; */
+p20  /* padding: 20px; */`
+  },
+
 ];
 
 // دالة ذكية لتلوين الكود بألوان VS Code في تمريرة واحدة دون تداخل
