@@ -185,28 +185,14 @@ const cardsData = [
     },
 
       // 23. بطاقة اختصارات Emmet السريعة (إضافة جديدة)
-  {
+   {
     badge: "VS Code • Emmet",
     title: "اختصارات Emmet لكتابة الكود بسرعة",
     desc: "مرجع لأهم اختصارات HTML5 و CSS3 في محرر VS Code لإنشاء الهياكل والتنسيقات بضغطة Tab.",
     lang: "HTML",
-    code: `<!-- 1. هيكل HTML5 كامل -->
-!
-
-<!-- 2. قائمة تنقل متداخلة مع تكرار وترقيم -->
-nav>ul>li.item$*5>a{رابط $}
-
-<!-- 3. بطاقة مشروع كاملة في سطر واحد -->
-.project-card>h3{عنوان المشروع}+p{وصف قصير}+.btns>a.btn*2
-
-/* 4. اختصارات CSS السريعة */
-df   /* display: flex; */
-jcc  /* justify-content: center; */
-aic  /* align-items: center; */
-dg   /* display: grid; */
-m10  /* margin: 10px; */
-p20  /* padding: 20px; */`
+    code: "<!-- 1. هيكل HTML5 كامل -->\n!\n\n<!-- 2. قائمة تنقل متداخلة -->\nnav>ul>li.item$*5>a{رابط $}\n\n<!-- 3. بطاقة مشروع كاملة -->\n.project-card>h3{العنوان}+p{الوصف}+.btns>a.btn*2\n\n/* 4. اختصارات CSS السريعة */\ndf   /* display: flex; */\njcc  /* justify-content: center; */\naic  /* align-items: center; */\ndg   /* display: grid; */"
   },
+
 
 ];
 
