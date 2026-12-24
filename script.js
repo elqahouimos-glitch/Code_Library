@@ -133,66 +133,65 @@ const cardsData = [
     // الكود النصي الشامل (أساسي + متقدم) مفصولاً بأسطر جديدة \n
     code: `# === 1. الأوامر الأساسية للرفع ===\ngit init\ngit add .\ngit commit -m "تحديث جديد"\ngit push origin main\n\n# === 2. إدارة الفروع (Branches) ===\n# إنشاء فرع جديد والانتقال إليه فوراً\ngit checkout -b feature-name\n# العودة إلى الفرع الرئيسي\ngit checkout main\n# دمج الفرع الجديد مع الفرع الرئيسي\ngit merge feature-name\n# حذف الفرع بعد الانتهاء منه\ngit branch -d feature-name\n\n# === 3. التراجع وحفظ العمل مؤقتاً ===\n# حفظ التعديلات مؤقتاً دون عمل Commit\ngit stash\n# استرجاع التعديلات المحفوظة مؤقتاً\ngit stash pop\n# التراجع عن آخر Commit مع إبقاء الملفات معدلة\ngit reset --soft HEAD~1\n\n# === 4. الفحص والسجل ===\n# عرض سجل التعديلات بشكل مختصر وملون\ngit log --oneline --graph --all`,
   },
-      // 19. بطاقة أوامر Cmder الطرفية الشاملة (إضافة جديدة)
-    {
-        // عنوان الشارة العلوية
-        badge: "Cmder Terminal",
-        // عنوان البطاقة الرئيسي
-        title: "أوامر Cmder الطرفية الشاملة",
-        // وصف مختصر لمحتوى البطاقة
-        desc: "مرجع منظم لأهم أوامر إدارة الملفات والمجلدات، تهيئة الفلاشة (Diskpart)، وأوامر الشبكة والـ IP.",
-        // تصنيف اللغة ليظهر ضمن زر BASH / Git في الفلترة
-        lang: "BASH",
-        // مجموعة الأوامر مقسمة إلى 3 أقسام مع تعليق عربي فوق كل أمر
-        code: `# ==========================================\n# 1. قسم التعامل مع الملفات والمجلدات\n# ==========================================\n# عرض محتويات المجلد الحالي\ndir\n# عرض جميع الملفات بما فيها المخفية (أمر Linux مدعوم في Cmder)\nls -la\n# الدخول إلى مجلد معين\ncd folder_name\n# الرجوع خطوة واحدة للخلف\ncd ..\n# الانتقال المباشر إلى القرص الرئيسي\ncd \\\n# إنشاء مجلد جديد\nmkdir new_folder\n# إنشاء ملف نصي فارغ\ntouch index.html\n# نسخ ملف من مكان إلى آخر\ncopy file.txt D:\\backup\\\n# نسخ مجلد كامل بجميع محتوياته\nxcopy folder_name D:\\backup\\ /E /I\n# نقل ملف أو مجلد أو إعادة تسميته\nmove old_name.txt new_name.txt\n# حذف ملف محدد\ndel file.txt\n# حذف مجلد فارغ\nrmdir empty_folder\n# حذف مجلد غير فارغ بالكامل بالقوة\nrmdir /s /q full_folder\n# تنظيف شاشة الطرفية\ncls\n\n# ==========================================\n# 2. قسم فرمتة وتهيئة الفلاشة (Diskpart)\n# ==========================================\n# فتح أداة إدارة الأقراص (تتطلب تشغيل Cmder كمسؤول)\ndiskpart\n# عرض جميع الأقراص المتصلة بالجهاز لمعرفة رقم الفلاشة\nlist disk\n# تحديد الفلاشة (استبدل X برقم الفلاشة بدقة لتجنب فرمتة القرص الصلب)\nselect disk X\n# مسح جميع البيانات والأقسام من الفلاشة بالكامل\nclean\n# إنشاء قسم أساسي جديد على الفلاشة\ncreate partition primary\n# تهيئة الفلاشة بنظام NTFS السريع (أو استبدلها بـ fat32)\nformat fs=ntfs quick\n# إعطاء حرف تلقائي للفلاشة لتظهر في النظام\nassign\n# الخروج من أداة إدارة الأقراص\nexit\n\n# ==========================================\n# 3. قسم الشبكة وعناوين الـ IP\n# ==========================================\n# عرض عنوان IPv4 وعنوان الراوتر (Default Gateway)\nipconfig\n# عرض تفاصيل الشبكة الكاملة بما فيها عنوان الماك (MAC Address)\nipconfig /all\n# إفراغ ذاكرة التخزين المؤقت للـ DNS لحل مشاكل تصفح المواقع\nipconfig /flushdns\n# تجديد عنوان الـ IP من الراوتر\nipconfig /release && ipconfig /renew\n# فحص سرعة واستقرار الاتصال بموقع أو سيرفر معين\nping google.com\n# تتبع مسار الاتصال لمعرفة أين يحدث بطء أو انقطاع\ntracert google.com\n# عرض جميع الاتصالات والمنافذ المفتوحة حالياً على جهازك\nnetstat -an\n# عرض كلمات مرور شبكات الواي فاي المحفوظة على الجهاز\nnetsh wlan show profiles`
-    },
-    // 20. بطاقة أوامر Bash الشاملة (إضافة جديدة)
-    {
-        // عنوان الشارة العلوية
-        badge: "Bash Commands",
-        // عنوان البطاقة الرئيسي
-        title: "أوامر Bash الأساسية والمتقدمة",
-        // وصف مختصر لمحتوى البطاقة
-        desc: "مرجع منظم لأهم أوامر نظام لينكس و Git Bash للتنقل، إدارة الملفات، الصلاحيات، والبحث.",
-        // تصنيف اللغة ليظهر ضمن زر BASH / Git في الفلترة
-        lang: "BASH",
-        // مجموعة الأوامر مقسمة إلى 4 أقسام مع تعليق عربي فوق كل أمر
-        code: `# ==========================================\n# 1. قسم التنقل وعرض المسارات والمحتوى\n# ==========================================\n# عرض المسار الكامل للمجلد الحالي الذي تقف بداخله\npwd\n# عرض الملفات والمجلدات في المسار الحالي\nls\n# عرض جميع الملفات مع التفاصيل والمخفية وحجم الملفات\nls -lah\n# الدخول إلى مجلد معين\ncd folder_name\n# العودة خطوة واحدة للخلف\ncd ..\n# الانتقال المباشر إلى مجلد المستخدم الرئيسي (Home)\ncd ~\n# تنظيف شاشة الطرفية\nclear\n\n# ==========================================\n# 2. قسم إنشاء ونسخ ونقل وحذف الملفات\n# ==========================================\n# إنشاء مجلد جديد\nmkdir new_folder\n# إنشاء مجلدات متداخلة دفعة واحدة\nmkdir -p parent/child/sub\n# إنشاء ملف جديد فارغ\ntouch index.html\n# نسخ ملف إلى مسار آخر\ncp file.txt backup/file.txt\n# نسخ مجلد كامل بجميع محتوياته\ncp -r folder_name backup_folder\n# نقل ملف أو مجلد أو إعادة تسميته\nmv old_name.txt new_name.txt\n# حذف ملف محدد\nrm file.txt\n# حذف مجلد كامل بجميع محتوياته بالقوة (استخدمه بحذر)\nrm -rf folder_name\n\n# ==========================================\n# 3. قسم قراءة الملفات والبحث بداخلها\n# ==========================================\n# عرض محتوى ملف نصي بالكامل في الطرفية\ncat file.txt\n# عرض أول 10 أسطر من الملف\nhead file.txt\n# عرض آخر 10 أسطر من الملف\ntail file.txt\n# البحث عن كلمة معينة داخل ملف أو مجلد\ngrep "search_word" file.txt\n# البحث عن ملف بالاسم داخل المجلد الحالي والفرعية\nfind . -name "*.html"\n\n# ==========================================\n# 4. قسم الصلاحيات والنظام (Permissions & System)\n# ==========================================\n# منح صلاحية التنفيذ لملف سكربت\nchmod +x script.sh\n# عرض العمليات والبرامج التي تعمل حالياً في النظام\ntop\n# عرض المساحة المتوفرة والمستخدمة في الأقراص\ndf -h\n# عرض سجل آخر الأوامر التي كتبتها في الطرفية\nhistory`
-    },
-      // 21. بطاقة هيدر كحلي متجاوب مع شعار SVG (إضافة جديدة)
-    {
-        // اسم الملف الذي أنشأته للتو
-        file: "header.html",
-        // عنوان البطاقة الرئيسي
-        title: "هيدر كحلي ثابت ومتجاوب",
-        // وصف مختصر لمحتوى البطاقة
-        desc: "ترويسة موقع ثابتة باللون الكحلي الغامق تضم صورة مؤطرة وشعار SVG مدمج وتجاوب كامل مع الهواتف.",
-        // تصنيف اللغة ليظهر ضمن زر HTML في الفلترة
-        lang: "HTML"
-    },
-    // 22. بطاقة أوامر إزالة وتثبيت حزمة أوفيس الشاملة (إضافة جديدة)
-    {
-        // عنوان الشارة العلوية للبطاقة
-        badge: "PowerShell / Office",
-        // عنوان البطاقة الرئيسي
-        title: "أوامر حذف أوفيس من الجذور وإعادة تثبيته",
-        // وصف مختصر لمحتوى البطاقة
-        desc: "مرجع مرتب لأوامر PowerShell الناجحة لإيقاف خدمات أوفيس، تنظيف بقاياه من السجل، وتثبيت نسخة جديدة نظيفة.",
-        // تصنيف اللغة ليظهر ضمن زر BASH / Git في الفلترة
-        lang: "BASH",
-        // مجموعة الأوامر مقسمة إلى 3 مراحل مع تعليق عربي فوق كل أمر
-        code: `# ==========================================\n# 1. إيقاف العمليات وحذف أوفيس من الجذور\n# ==========================================\n# إيقاف جميع برامج وخدمات أوفيس العالقة بالقوة\nStop-Process -Name "winword", "excel", "powerpnt", "outlook", "msaccess", "mspub", "officeclicktorun", "officec2rclient" -Force -ErrorAction SilentlyContinue\n\n# إيقاف خدمة التحديثات والتشغيل الخاصة بأوفيس\nStop-Service -Name "ClickToRunSvc" -Force -ErrorAction SilentlyContinue\n\n# حذف مجلدات أوفيس الرئيسية من مسارات البرامج وبيانات النظام\nRemove-Item -Path "C:\\Program Files\\Microsoft Office", "C:\\Program Files (x86)\\Microsoft Office", "C:\\ProgramData\\Microsoft\\Office", "$env:LOCALAPPDATA\\Microsoft\\Office" -Recurse -Force -ErrorAction SilentlyContinue\n\n# حذف اختصارات أوفيس القديمة المتبقية في قائمة ابدأ\nRemove-Item -Path "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Microsoft Office*", "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Word.lnk", "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Excel.lnk", "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\PowerPoint.lnk" -Recurse -Force -ErrorAction SilentlyContinue\n\n# تنظيف مفاتيح أوفيس من سجل النظام لمنع التعارض\nRemove-Item -Path "HKLM:\\SOFTWARE\\Microsoft\\Office", "HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Office", "HKCU:\\SOFTWARE\\Microsoft\\Office", "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\ClickToRunSvc" -Recurse -Force -ErrorAction SilentlyContinue\n\n# ==========================================\n# 2. إعداد وتثبيت حزمة أوفيس الكاملة (ODT)\n# ==========================================\n# الدخول إلى مجلد التثبيت الذي تم استخراج ملفات الأداة بداخله\ncd Offece\n\n# إنشاء ملف الإعدادات لتحديد تحميل أوفيس 64-بت بالعربية والإنجليزية\n'<Configuration><Add OfficeClientEdition="64" Channel="PerpetualVL2021"><Product ID="ProPlus2021Volume"><Language ID="en-us" /><Language ID="ar-sa" /></Product></Add><Display Level="Full" AcceptEULA="TRUE" /></Configuration>' | Out-File -FilePath "config.xml" -Encoding UTF8\n\n# بدء عملية التحميل والتثبيت المباشر من خوادم مايكروسوفت\n./setup.exe /configure config.xml\n\n# ==========================================\n# 3. تنظيف مجلدات التثبيت المؤقتة بعد الانتهاء\n# ==========================================\n# حذف مجلد التثبيت المؤقت من سطح المكتب\nRemove-Item -Path "$env:USERPROFILE\\Desktop\\Offece" -Recurse -Force -ErrorAction SilentlyContinue\n\n# حذف مجلد التثبيت المؤقت من القرص C\nRemove-Item -Path "C:\\OfficeSetup" -Recurse -Force -ErrorAction SilentlyContinue`
-    },
+  // 19. بطاقة أوامر Cmder الطرفية الشاملة (إضافة جديدة)
+  {
+    // عنوان الشارة العلوية
+    badge: "Cmder Terminal",
+    // عنوان البطاقة الرئيسي
+    title: "أوامر Cmder الطرفية الشاملة",
+    // وصف مختصر لمحتوى البطاقة
+    desc: "مرجع منظم لأهم أوامر إدارة الملفات والمجلدات، تهيئة الفلاشة (Diskpart)، وأوامر الشبكة والـ IP.",
+    // تصنيف اللغة ليظهر ضمن زر BASH / Git في الفلترة
+    lang: "BASH",
+    // مجموعة الأوامر مقسمة إلى 3 أقسام مع تعليق عربي فوق كل أمر
+    code: `# ==========================================\n# 1. قسم التعامل مع الملفات والمجلدات\n# ==========================================\n# عرض محتويات المجلد الحالي\ndir\n# عرض جميع الملفات بما فيها المخفية (أمر Linux مدعوم في Cmder)\nls -la\n# الدخول إلى مجلد معين\ncd folder_name\n# الرجوع خطوة واحدة للخلف\ncd ..\n# الانتقال المباشر إلى القرص الرئيسي\ncd \\\n# إنشاء مجلد جديد\nmkdir new_folder\n# إنشاء ملف نصي فارغ\ntouch index.html\n# نسخ ملف من مكان إلى آخر\ncopy file.txt D:\\backup\\\n# نسخ مجلد كامل بجميع محتوياته\nxcopy folder_name D:\\backup\\ /E /I\n# نقل ملف أو مجلد أو إعادة تسميته\nmove old_name.txt new_name.txt\n# حذف ملف محدد\ndel file.txt\n# حذف مجلد فارغ\nrmdir empty_folder\n# حذف مجلد غير فارغ بالكامل بالقوة\nrmdir /s /q full_folder\n# تنظيف شاشة الطرفية\ncls\n\n# ==========================================\n# 2. قسم فرمتة وتهيئة الفلاشة (Diskpart)\n# ==========================================\n# فتح أداة إدارة الأقراص (تتطلب تشغيل Cmder كمسؤول)\ndiskpart\n# عرض جميع الأقراص المتصلة بالجهاز لمعرفة رقم الفلاشة\nlist disk\n# تحديد الفلاشة (استبدل X برقم الفلاشة بدقة لتجنب فرمتة القرص الصلب)\nselect disk X\n# مسح جميع البيانات والأقسام من الفلاشة بالكامل\nclean\n# إنشاء قسم أساسي جديد على الفلاشة\ncreate partition primary\n# تهيئة الفلاشة بنظام NTFS السريع (أو استبدلها بـ fat32)\nformat fs=ntfs quick\n# إعطاء حرف تلقائي للفلاشة لتظهر في النظام\nassign\n# الخروج من أداة إدارة الأقراص\nexit\n\n# ==========================================\n# 3. قسم الشبكة وعناوين الـ IP\n# ==========================================\n# عرض عنوان IPv4 وعنوان الراوتر (Default Gateway)\nipconfig\n# عرض تفاصيل الشبكة الكاملة بما فيها عنوان الماك (MAC Address)\nipconfig /all\n# إفراغ ذاكرة التخزين المؤقت للـ DNS لحل مشاكل تصفح المواقع\nipconfig /flushdns\n# تجديد عنوان الـ IP من الراوتر\nipconfig /release && ipconfig /renew\n# فحص سرعة واستقرار الاتصال بموقع أو سيرفر معين\nping google.com\n# تتبع مسار الاتصال لمعرفة أين يحدث بطء أو انقطاع\ntracert google.com\n# عرض جميع الاتصالات والمنافذ المفتوحة حالياً على جهازك\nnetstat -an\n# عرض كلمات مرور شبكات الواي فاي المحفوظة على الجهاز\nnetsh wlan show profiles`
+  },
+  // 20. بطاقة أوامر Bash الشاملة (إضافة جديدة)
+  {
+    // عنوان الشارة العلوية
+    badge: "Bash Commands",
+    // عنوان البطاقة الرئيسي
+    title: "أوامر Bash الأساسية والمتقدمة",
+    // وصف مختصر لمحتوى البطاقة
+    desc: "مرجع منظم لأهم أوامر نظام لينكس و Git Bash للتنقل، إدارة الملفات، الصلاحيات، والبحث.",
+    // تصنيف اللغة ليظهر ضمن زر BASH / Git في الفلترة
+    lang: "BASH",
+    // مجموعة الأوامر مقسمة إلى 4 أقسام مع تعليق عربي فوق كل أمر
+    code: `# ==========================================\n# 1. قسم التنقل وعرض المسارات والمحتوى\n# ==========================================\n# عرض المسار الكامل للمجلد الحالي الذي تقف بداخله\npwd\n# عرض الملفات والمجلدات في المسار الحالي\nls\n# عرض جميع الملفات مع التفاصيل والمخفية وحجم الملفات\nls -lah\n# الدخول إلى مجلد معين\ncd folder_name\n# العودة خطوة واحدة للخلف\ncd ..\n# الانتقال المباشر إلى مجلد المستخدم الرئيسي (Home)\ncd ~\n# تنظيف شاشة الطرفية\nclear\n\n# ==========================================\n# 2. قسم إنشاء ونسخ ونقل وحذف الملفات\n# ==========================================\n# إنشاء مجلد جديد\nmkdir new_folder\n# إنشاء مجلدات متداخلة دفعة واحدة\nmkdir -p parent/child/sub\n# إنشاء ملف جديد فارغ\ntouch index.html\n# نسخ ملف إلى مسار آخر\ncp file.txt backup/file.txt\n# نسخ مجلد كامل بجميع محتوياته\ncp -r folder_name backup_folder\n# نقل ملف أو مجلد أو إعادة تسميته\nmv old_name.txt new_name.txt\n# حذف ملف محدد\nrm file.txt\n# حذف مجلد كامل بجميع محتوياته بالقوة (استخدمه بحذر)\nrm -rf folder_name\n\n# ==========================================\n# 3. قسم قراءة الملفات والبحث بداخلها\n# ==========================================\n# عرض محتوى ملف نصي بالكامل في الطرفية\ncat file.txt\n# عرض أول 10 أسطر من الملف\nhead file.txt\n# عرض آخر 10 أسطر من الملف\ntail file.txt\n# البحث عن كلمة معينة داخل ملف أو مجلد\ngrep "search_word" file.txt\n# البحث عن ملف بالاسم داخل المجلد الحالي والفرعية\nfind . -name "*.html"\n\n# ==========================================\n# 4. قسم الصلاحيات والنظام (Permissions & System)\n# ==========================================\n# منح صلاحية التنفيذ لملف سكربت\nchmod +x script.sh\n# عرض العمليات والبرامج التي تعمل حالياً في النظام\ntop\n# عرض المساحة المتوفرة والمستخدمة في الأقراص\ndf -h\n# عرض سجل آخر الأوامر التي كتبتها في الطرفية\nhistory`
+  },
+  // 21. بطاقة هيدر كحلي متجاوب مع شعار SVG (إضافة جديدة)
+  {
+    // اسم الملف الذي أنشأته للتو
+    file: "header.html",
+    // عنوان البطاقة الرئيسي
+    title: "هيدر كحلي ثابت ومتجاوب",
+    // وصف مختصر لمحتوى البطاقة
+    desc: "ترويسة موقع ثابتة باللون الكحلي الغامق تضم صورة مؤطرة وشعار SVG مدمج وتجاوب كامل مع الهواتف.",
+    // تصنيف اللغة ليظهر ضمن زر HTML في الفلترة
+    lang: "HTML"
+  },
+  // 22. بطاقة أوامر إزالة وتثبيت حزمة أوفيس الشاملة (إضافة جديدة)
+  {
+    // عنوان الشارة العلوية للبطاقة
+    badge: "PowerShell / Office",
+    // عنوان البطاقة الرئيسي
+    title: "أوامر حذف أوفيس من الجذور وإعادة تثبيته",
+    // وصف مختصر لمحتوى البطاقة
+    desc: "مرجع مرتب لأوامر PowerShell الناجحة لإيقاف خدمات أوفيس، تنظيف بقاياه من السجل، وتثبيت نسخة جديدة نظيفة.",
+    // تصنيف اللغة ليظهر ضمن زر BASH / Git في الفلترة
+    lang: "BASH",
+    // مجموعة الأوامر مقسمة إلى 3 مراحل مع تعليق عربي فوق كل أمر
+    code: `# ==========================================\n# 1. إيقاف العمليات وحذف أوفيس من الجذور\n# ==========================================\n# إيقاف جميع برامج وخدمات أوفيس العالقة بالقوة\nStop-Process -Name "winword", "excel", "powerpnt", "outlook", "msaccess", "mspub", "officeclicktorun", "officec2rclient" -Force -ErrorAction SilentlyContinue\n\n# إيقاف خدمة التحديثات والتشغيل الخاصة بأوفيس\nStop-Service -Name "ClickToRunSvc" -Force -ErrorAction SilentlyContinue\n\n# حذف مجلدات أوفيس الرئيسية من مسارات البرامج وبيانات النظام\nRemove-Item -Path "C:\\Program Files\\Microsoft Office", "C:\\Program Files (x86)\\Microsoft Office", "C:\\ProgramData\\Microsoft\\Office", "$env:LOCALAPPDATA\\Microsoft\\Office" -Recurse -Force -ErrorAction SilentlyContinue\n\n# حذف اختصارات أوفيس القديمة المتبقية في قائمة ابدأ\nRemove-Item -Path "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Microsoft Office*", "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Word.lnk", "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\Excel.lnk", "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\PowerPoint.lnk" -Recurse -Force -ErrorAction SilentlyContinue\n\n# تنظيف مفاتيح أوفيس من سجل النظام لمنع التعارض\nRemove-Item -Path "HKLM:\\SOFTWARE\\Microsoft\\Office", "HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Office", "HKCU:\\SOFTWARE\\Microsoft\\Office", "HKLM:\\SYSTEM\\CurrentControlSet\\Services\\ClickToRunSvc" -Recurse -Force -ErrorAction SilentlyContinue\n\n# ==========================================\n# 2. إعداد وتثبيت حزمة أوفيس الكاملة (ODT)\n# ==========================================\n# الدخول إلى مجلد التثبيت الذي تم استخراج ملفات الأداة بداخله\ncd Offece\n\n# إنشاء ملف الإعدادات لتحديد تحميل أوفيس 64-بت بالعربية والإنجليزية\n'<Configuration><Add OfficeClientEdition="64" Channel="PerpetualVL2021"><Product ID="ProPlus2021Volume"><Language ID="en-us" /><Language ID="ar-sa" /></Product></Add><Display Level="Full" AcceptEULA="TRUE" /></Configuration>' | Out-File -FilePath "config.xml" -Encoding UTF8\n\n# بدء عملية التحميل والتثبيت المباشر من خوادم مايكروسوفت\n./setup.exe /configure config.xml\n\n# ==========================================\n# 3. تنظيف مجلدات التثبيت المؤقتة بعد الانتهاء\n# ==========================================\n# حذف مجلد التثبيت المؤقت من سطح المكتب\nRemove-Item -Path "$env:USERPROFILE\\Desktop\\Offece" -Recurse -Force -ErrorAction SilentlyContinue\n\n# حذف مجلد التثبيت المؤقت من القرص C\nRemove-Item -Path "C:\\OfficeSetup" -Recurse -Force -ErrorAction SilentlyContinue`
+  },
 
-      // 23. بطاقة اختصارات Emmet السريعة (إضافة جديدة)
-   {
+    // 23. بطاقة اختصارات Emmet السريعة
+  {
     badge: "VS Code • Emmet",
     title: "اختصارات Emmet لكتابة الكود بسرعة",
     desc: "مرجع لأهم اختصارات HTML5 و CSS3 في محرر VS Code لإنشاء الهياكل والتنسيقات بضغطة Tab.",
     lang: "HTML",
-    code: "/* ========================================================\n   1. اختصارات HTML5 الأساسية والهياكل السريعة\n   ======================================================== */\n!                  /* هيكل صفحة HTML5 كامل (DOCTYPE + head + body) */\nlink:css           /* ربط ملف التنسيق الخارجي style.css */\nscript:src         /* ربط ملف الجافاسكريبت الخارجي */\nmeta:vp            /* وسم التجاوب مع شاشات الهاتف (Viewport) */\n.card              /* إنشاء <div class="card"></div> */\n#header            /* إنشاء <div id="header"></div> */\nsection.hero#home  /* وسم section بكلاس hero ومعرّف home */\n\n/* ========================================================\n   2. اختصارات التداخل (>) والتكرار (*) والترقيم ($)\n   ======================================================== */\nnav>ul>li*5>a{رابط $}              /* قائمة تنقل من 5 روابط مرقمة */\nul>li.item$*4{عنصر رقم $}          /* قائمة عناصر مرقمة تلقائياً */\nh2+p+a.btn{اقرأ المزيد}            /* عنوان يليه فقرة يليها زر */\n.grid>.card*3>h3{عنوان}+p{وصف}     /* شبكة من 3 بطاقات متكاملة */\ntable>tr*3>td*4{بيانات}            /* جدول من 3 صفوف و 4 أعمدة */\n\n/* ========================================================\n   3. اختصارات النماذج والمدخلات (Forms & Inputs)\n   ======================================================== */\nform:post          /* نموذج إرسال بيانات POST */\ninput:text         /* حقل إدخال نصي */\ninput:email        /* حقل بريد إلكتروني */\ninput:password     /* حقل كلمة مرور */\ninput:checkbox     /* مربع اختيار (Checkbox) */\nselect>option*3    /* قائمة منسدلة بـ 3 خيارات */\nbtn:s              /* زر إرسال النموذج (Submit) */\n\n/* ========================================================\n   4. اختصارات CSS3 السريعة (التنسيق والأبعاد)\n   ======================================================== */\ndf                 /* display: flex; */\nfdc                /* flex-direction: column; */\njcc                /* justify-content: center; */\njcsb               /* justify-content: space-between; */\naic                /* align-items: center; */\ndg                 /* display: grid; */\ngtc                /* grid-template-columns: repeat(); */\nm0                 /* margin: 0; */\np20                /* padding: 20px; */\nw100p              /* width: 100%; */\nh100vh             /* height: 100vh; */\nbgc                /* background-color: #fff; */\nc                  /* color: #000; */\nfz18               /* font-size: 18px; */\nfwb                /* font-weight: bold; */\ntac                /* text-align: center; */\ntdn                /* text-decoration: none; */\nbdrs10             /* border-radius: 10px; */\nbxsh               /* box-shadow: 0 0 0 #000; */\nposr               /* position: relative; */\nposa               /* position: absolute; */\ncurp               /* cursor: pointer; */\ntrs                /* transition: all 0.3s ease; */"
+    code: "/* ========================================================\n   1. اختصارات HTML5 الأساسية والهياكل السريعة\n   ======================================================== */\n!                  /* هيكل صفحة HTML5 كامل (DOCTYPE + head + body) */\nlink:css           /* ربط ملف التنسيق الخارجي style.css */\nscript:src         /* ربط ملف الجافاسكريبت الخارجي */\nmeta:vp            /* وسم التجاوب مع شاشات الهاتف (Viewport) */\n.card              /* إنشاء <div class=\"card\"></div> */\n#header            /* إنشاء <div id=\"header\"></div> */\nsection.hero#home  /* وسم section بكلاس hero ومعرّف home */\n\n/* ========================================================\n   2. اختصارات التداخل (>) والتكرار (*) والترقيم ($)\n   ======================================================== */\nnav>ul>li*5>a{رابط $}              /* قائمة تنقل من 5 روابط مرقمة */\nul>li.item$*4{عنصر رقم $}          /* قائمة عناصر مرقمة تلقائياً */\nh2+p+a.btn{اقرأ المزيد}            /* عنوان يليه فقرة يليها زر */\n.grid>.card*3>h3{عنوان}+p{وصف}     /* شبكة من 3 بطاقات متكاملة */\ntable>tr*3>td*4{بيانات}            /* جدول من 3 صفوف و 4 أعمدة */\n\n/* ========================================================\n   3. اختصارات النماذج والمدخلات (Forms & Inputs)\n   ======================================================== */\nform:post          /* نموذج إرسال بيانات POST */\ninput:text         /* حقل إدخال نصي */\ninput:email        /* حقل بريد إلكتروني */\ninput:password     /* حقل كلمة مرور */\ninput:checkbox     /* مربع اختيار (Checkbox) */\nselect>option*3    /* قائمة منسدلة بـ 3 خيارات */\nbtn:s              /* زر إرسال النموذج (Submit) */\n\n/* ========================================================\n   4. اختصارات CSS3 السريعة (التنسيق والأبعاد)\n   ======================================================== */\ndf                 /* display: flex; */\nfdc                /* flex-direction: column; */\njcc                /* justify-content: center; */\njcsb               /* justify-content: space-between; */\naic                /* align-items: center; */\ndg                 /* display: grid; */\ngtc                /* grid-template-columns: repeat(); */\nm0                 /* margin: 0; */\np20                /* padding: 20px; */\nw100p              /* width: 100%; */\nh100vh             /* height: 100vh; */\nbgc                /* background-color: #fff; */\nc                  /* color: #000; */\nfz18               /* font-size: 18px; */\nfwb                /* font-weight: bold; */\ntac                /* text-align: center; */\ntdn                /* text-decoration: none; */\nbdrs10             /* border-radius: 10px; */\nbxsh               /* box-shadow: 0 0 0 #000; */\nposr               /* position: relative; */\nposa               /* position: absolute; */\ncurp               /* cursor: pointer; */\ntrs                /* transition: all 0.3s ease; */"
   },
-
 ];
 
 // دالة ذكية لتلوين الكود بألوان VS Code في تمريرة واحدة دون تداخل
