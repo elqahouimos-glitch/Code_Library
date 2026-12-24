@@ -193,7 +193,6 @@ const cardsData = [
     code: "<!-- 1. هيكل HTML5 كامل -->\n!\n\n<!-- 2. قائمة تنقل متداخلة -->\nnav>ul>li.item$*5>a{رابط $}\n\n<!-- 3. بطاقة مشروع كاملة -->\n.project-card>h3{العنوان}+p{الوصف}+.btns>a.btn*2\n\n/* 4. اختصارات CSS السريعة */\ndf   /* display: flex; */\njcc  /* justify-content: center; */\naic  /* align-items: center; */\ndg   /* display: grid; */"
   },
 
-
 ];
 
 // دالة ذكية لتلوين الكود بألوان VS Code في تمريرة واحدة دون تداخل
